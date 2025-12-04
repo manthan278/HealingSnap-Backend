@@ -35,7 +35,7 @@
 # print("DATABASE_URL:", os.getenv('DATABASE_URL'))
 #
 # # Ensure environment variables are set for testing
-# os.environ["TEXTLOCAL_API_KEY"] = "NzQzMzY5NTU1MDRhNzY2Njc2NmQ0MzQ4NzM1MjM0MzA="
+# os.environ["TEXTLOCAL_API_KEY"] = ""
 # os.environ["TEXTLOCAL_SENDER"] = "600010"
 #
 #
@@ -47,7 +47,7 @@
 #
 # # Test sending an SMS
 # try:
-#     success = sms_service.send_sms(mobile_number="918574634885", message="Test OTP is 123456")
+#     success = sms_service.send_sms(mobile_number="", message="Test OTP is 123456")
 #     if success:
 #         print("SMS sent successfully.")
 # except Exception as e:
@@ -62,14 +62,14 @@ from twilio.rest import Client
 
 # Find your Account SID and Auth Token at twilio.com/console
 # and set the environment variables. See http://twil.io/secure
-account_sid = "ACedd3fc27c71871d7431126b58a68d669"
-auth_token = "47b18fc624c8a459a5132d44e108993d"
+account_sid = ""
+auth_token = ""
 client = Client(account_sid, auth_token)
 
 message = client.messages.create(
     body="Your OTP is 456789",
-    from_="+17343392814",
-    to="+919872693588",
+    from_="",
+    to="",
 )
 
 print(message.body)
