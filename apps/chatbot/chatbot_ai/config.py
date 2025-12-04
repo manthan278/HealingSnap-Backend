@@ -1,10 +1,6 @@
 import os
 from langchain.chains.query_constructor.schema import AttributeInfo
 
-# Accessing the keys and tokens
-os.environ["OPENAI_API_KEY"] = (
-    ""
-)
 
 memory_name = "chat_history"
 
