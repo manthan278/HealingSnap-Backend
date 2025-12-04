@@ -1,0 +1,94 @@
+.onLoadMessage {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-list {
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  min-width: 300px !important;
+}
+
+.toastify-custom {
+  background: white !important;
+  top: 70px !important;
+}
+
+.select2-container--default.select2-container--focus
+  .select2-selection--multiple {
+  height: auto;
+}
+
+
+
+table.table-bordered.dataTable th,
+table.table-bordered.dataTable td {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.files-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.files-wrapper a {
+  display: inline-block;
+  width: max-content;
+}
+.des-wrap{
+  word-wrap: break-word;
+  max-width: 200px;
+   
+}
+.form-report-inline{
+  width: calc(100% - 293px);
+}
+.form-report-inline .form-group{
+  width: calc(100% / 5);
+}
+.form-report-inline .form-group .select2.select2-container,.form-report-inline .form-group select{
+  width: 100% !important;
+}
+.form-report-inline .form-group .select2-selection{
+  height: calc(1.5em + .75rem + 2px);
+  padding: .375rem .75rem;
+  border: 1px solid #d1d3e2;
+  border-radius: .35rem;
+}
+.form-report-inline .form-group .select2-selection:focus, .form-report-inline .form-group .select2-container--focus .select2-selection{
+  border: 1px solid #d1d3e2;
+}
+.appointment-filter .select2-container{
+  width: 100% !important;
+}
+.logoImg{
+  max-width: 100%;
+}
+.appointment-filter .select2-selection{
+  height: calc(1.5em + .75rem + 2px);
+  padding: .375rem .75rem;
+  border: 1px solid #d1d3e2;
+  border-radius: .35rem;
+}
+.appointment-filter .select2-selection:focus, .form-report-inline .form-group .select2-container--focus .select2-selection{
+  border: 1px solid #d1d3e2;
+}
+@media only screen and (max-width: 1000px) {
+  .form-report-inline{
+    width: 100%;
+  }
+  .form-report-inline .form-group{
+    width: calc(100% / 2);
+  }
+}
+@media only screen and (max-width: 600px) {
+  .logoImg{
+    width: 80px;
+  }
+  .form-responsive .form-group,
+  .form-responsive .form-group .form-control {
+    width: 100% !important;
+  }
+}

@@ -1,0 +1,55 @@
+{% extends "common/base.html" %}
+{% block title %} Patient Management {% endblock%}
+{% block content %}
+
+
+<div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-2 text-gray-800">Patient Management</h1>
+
+                    <!-- DataTales Example -->
+                    <div class="card shadow mb-4">
+
+                        <div class="card-body" style="box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3);">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" data-order='[[ 4, "desc" ]]' data-ordering="false" id="patientsTable" width="100%" cellspacing="0">
+                                    
+                                    
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+   <div class="modal fade" id="PatientConfirmModal" tabindex="-1" role="dialog" aria-labelledby="patient_confirm_modal" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="patient_confirm_modal">Confirm Action</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Dynamic content will be injected here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger close_file_model" type="button" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" id="confirmAction" style="min-width: 92px;">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block custom_js %}
+<script src="{{ url_for('static', path='super_admin/js/patient.js') }}"></script>
+{% endblock %}
+
+

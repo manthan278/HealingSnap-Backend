@@ -1,0 +1,25 @@
+<script src="{{ url_for('static', path='super_admin/jquery/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', path='super_admin/jquery/jquery.validate.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+
+<script src="{{ url_for('static', path='super_admin/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+
+<!-- Core plugin JavaScript-->
+<script src="{{ url_for('static', path='super_admin/jquery-easing/jquery.easing.min.js') }}"></script>
+<!-- Custom scripts for all pages-->
+<script src="{{ url_for('static', path='super_admin/js/sb-admin-2.min.js') }}"></script>
+<script src="{{ url_for('static', path='super_admin/datatables/jquery.dataTables.min.js') }}"></script>
+<script src="{{ url_for('static', path='super_admin/datatables/dataTables.bootstrap4.min.js') }}"></script>
+<script src="{{ url_for('static', path='super_admin/js/demo/datatables-demo.js') }}"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+{% if current_user.role in ['super_admin', 'support_admin'] %}
+    <script type="module" src="{{ url_for('static', path='super_admin/js/websocket.js') }}"></script>
+{% endif %}
+<script type="module" src="{{ url_for('static', path='super_admin/js/dispute.js') }}"></script>
+<script type="module" src="{{ url_for('static', path='super_admin/js/helper.js') }}"></script>
+<script type="module" src="{{ url_for('static', path='super_admin/js/notifications.js') }}"></script>
+
+<script src="{{ url_for('static', path='super_admin/js/validation.js') }}?123"></script>
+<script src="{{ url_for('static', path='super_admin/select2/select2.js') }}"></script>

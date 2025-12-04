@@ -1,0 +1,101 @@
+{% extends "common/base.html" %}
+{% block title %} Appointment History {% endblock %}
+{% block custom_css %}
+    <link href="{{ url_for('static', path='super_admin/css/select2.css') }}" rel="stylesheet" />
+<style>
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top:7px !important;
+    }
+    .select2-container .select2-search--inline .select2-search__field{
+        margin-top: 0px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-2 text-gray-800">Appointment History</h1>
+                       <form method="GET" class="appointment-filter" action="">
+                            <div class="form-group row ">
+                                <!-- Doctor Dropdown -->
+                                <div class="col-md-3 col-12 mb-3 mt-3">
+                                    <label for="doctor-select">Search Doctor</label>
+                                    <select id="doctor-select" name="doctor" class="form-control select2 w-100" multiple="multiple">
+                                        <option value="">Select</option>
+                                        {% for doctor in doctors %}
+                                            <option value="{{ doctor.id }}"
+                                                {% if doctor.id|string == doctor_key|string %}selected{% endif %}>
+                                                {{ doctor.user.full_name|capitalize }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- Patient Dropdown -->
+                                <div class="col-md-3 col-12 mb-3 mt-3">
+                                    <label for="patient-select">Search Patient</label>
+                                    <select id="patient-select" name="patient" class="form-control select2 w-100" multiple="multiple">
+                                        <option value="">Select</option>
+                                        {% for patient in patients %}
+                                            <option value="{{ patient.id }}"
+                                                {% if patient.id|string == patient_key|string %}selected{% endif %}>
+                                                {{ patient.user.full_name|capitalize }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 col-12 mb-3 mt-3">
+                                    <label for="appointmentStatus">Appointment Status</label>
+                                    <select id="appointmentStatus" name="appointment-status" class="form-control select2 w-100" multiple="multiple">
+                                        
+                                    </select>
+                                </div>
+                                <!-- Submit Button -->
+                                <div class="col-md-3 col-12 mb-3 mt-3 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-primary">Search</button>
+                                    <button type="button" class="btn btn-danger ml-2 clear-filter-btn">Clear Filter</button>
+                                </div>
+                            </div>
+                        </form>
+
+                    <!-- DataTales Example -->
+                    <div class="card shadow mb-4">
+
+                        <div class="card-body" style="box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3);">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" data-ordering="false" id="appointmentsTable" width="100%" cellspacing="0">
+                                    
+                                    
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+{% endblock %}
+
+{% block custom_js %}
+<script src="{{ url_for('static', path='super_admin/js/appointment.js') }}"></script>
+
+<script>
+    $( document ).ready(function() {
+    $('#doctor-select, #patient-select, #appointmentStatus').select2({
+      minimumInputLength: 0,
+    });
+
+   
+
+});
+</script>
+
+{% endblock %}
+
+

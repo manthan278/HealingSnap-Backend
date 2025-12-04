@@ -1,0 +1,606 @@
+{
+"Table 1":[
+ {
+  "ALLOPATHY MEDICAL DEGREES": "MBBS"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "PG DIPLOMA (WITH BASIC DEGREE AS MBBS) IN SPECIALTY\/SUPER SPECIALTY"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Oto-Rhino-Laryngology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Radio-Diagnosis"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Radio Therapy"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Medical Virology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Occupational Health"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Ophthalmology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Orthopaedics"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Public Health"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Physical Medicine and Rehabilitation"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Psychological Medicine"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Radiation Medicine"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Sports Medicine"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Tuberculosis and Chest Diseases"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Tropical Medicine Health"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Dermatology - Venereology and Leprosy"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Venereology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Paediatrics"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma - Aviation Medicine"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Cardiology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Basic Medical Sciences (Anatomy)"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Basic Medical Sciences (Physiology)"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Basic Medical Sciences (Pharmacology)"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Maternity and Child Welfare"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma -Diploma V and D"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Medical Radioligy and Electrology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma - Diploma in Pathology and Bacteriology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Microbiology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Path. and Bact."
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Industrial Health"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Allergy and Clinical Immunology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Anesthesia"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Child Health"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Community Medicine"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Clinical Pathology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Dermatology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Diabetology"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Forensic Medicine"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Health Administration"
+ },
+ {
+  "ALLOPATHY MEDICAL DEGREES": "Diploma in Hospital Administration"
+ },
+ {
+  "Column1": "Diploma in Immuno-Haematology and Blood Transfusion"
+ },
+ {
+  "Column1": "Diploma in Leprosy"
+ },
+ {
+  "Column1": "Diploma (Marine Medicine)"
+ },
+ {
+  "Column1": "MD - Tropical Medicine"
+ },
+ {
+  "Column1": "MD - Maternity and Child Health"
+ },
+ {
+  "Column1": "MD - CCM"
+ },
+ {
+  "Column1": "MD - Sports Medicine"
+ },
+ {
+  "Column1": "MD-Transfusion Medicine"
+ },
+ {
+  "Column1": "MD - Immuno Haematology and Blood Transfusion"
+ },
+ {
+  "Column1": "Master of Public Health (Epidemiology) With basic degree as MBBS"
+ },
+ {
+  "Column1": "MD - Anaesthesiology"
+ },
+ {
+  "Column1": "MD - Aviation Medicine"
+ },
+ {
+  "Column1": "MD - Bio-Chemistry"
+ },
+ {
+  "Column1": "MD - Bio-Physics"
+ },
+ {
+  "Column1": "MD - Forensic Medicine\/Forensic Medicine and Toxicology"
+ },
+ {
+  "Column1": "MD - General Medicine"
+ },
+ {
+  "Column1": "MD - Community Health Administration"
+ },
+ {
+  "Column1": "MD - Geriatrics"
+ },
+ {
+  "Column1": "MD - Hospital Administration"
+ },
+ {
+  "Column1": "MD - Lab Medicine"
+ },
+ {
+  "Column1": "MD - Microbiology"
+ },
+ {
+  "Column1": "MD - Nuclear Medicine"
+ },
+ {
+  "Column1": "MD - Obstetrtics and Gynaecology"
+ },
+ {
+  "Column1": "MD - Paediatrics"
+ },
+ {
+  "Column1": "MD - Dermatology - Venereology and Leprosy"
+ },
+ {
+  "Column1": "MD - Pharmacology"
+ },
+ {
+  "Column1": "MD - Physiology"
+ },
+ {
+  "Column1": "MD - Physical Medicine and Rehabilitation"
+ },
+ {
+  "Column1": "MD - Psychiatry"
+ },
+ {
+  "Column1": "MD - Radiotherapy"
+ },
+ {
+  "Column1": "MD - Social and Preventive Medicine \/ Community Medicine"
+ },
+ {
+  "Column1": "MD - Venereology"
+ },
+ {
+  "Column1": "MD - Pathology and Microbiology"
+ },
+ {
+  "Column1": "MD - Emergency Medicine"
+ },
+ {
+  "Column1": "MD - Family Medicine"
+ },
+ {
+  "Column1": "MD - Radio Diagnosis\/Radiology"
+ },
+ {
+  "Column1": "MD - Aviation Medicine\/Aerospace Medicine"
+ },
+ {
+  "Column1": "MD - Rheumatology"
+ },
+ {
+  "Column1": "MD - Palliative Medicine"
+ },
+ {
+  "Column1": "MD\/MS - Obstetrtics and Gynaecology"
+ },
+ {
+  "Column1": "MS - Orthopaedics"
+ },
+ {
+  "Column1": "MS - ENT"
+ },
+ {
+  "Column1": "MS - General Surgery"
+ },
+ {
+  "Column1": "MD\/MS - Anatomy"
+ },
+ {
+  "Column1": "MD\/MS - Ophthalmology"
+ },
+ {
+  "Column1": "Master of Hospital Administration (with basic degree as MBBS)"
+ },
+ {
+  "Column1": "Master Degree in Applied Epidemiology (with basic degree as MBBS)"
+ },
+ {
+  "Column1": "Master of Public Health (with basic degree as MBBS)"
+ },
+ {
+  "Column1": "SUPER SPECIALTY DEGREE DM - MCH (with basic degree as MBBS)"
+ },
+ {
+  "Column1": "DM - Neurology"
+ },
+ {
+  "Column1": "DM - Rheumatology"
+ },
+ {
+  "Column1": "DM - Endocrinology"
+ },
+ {
+  "Column1": "DM - Clinical Immunology"
+ },
+ {
+  "Column1": "DM - Pul. Med. and Critical Care Med"
+ },
+ {
+  "Column1": "DM - Cardiac-Anaes."
+ },
+ {
+  "Column1": "DM - Haematology Pathology\/Hematopthology"
+ },
+ {
+  "Column1": "DM - Medical Genetics"
+ },
+ {
+  "Column1": "DM - Organ Transplant Anaesthesia and Critical Care"
+ },
+ {
+  "Column1": "DM - Critical Care Medicine"
+ },
+ {
+  "Column1": "DM - Paediatric Hepatology"
+ },
+ {
+  "Column1": "DM - Paediatric Neurology"
+ },
+ {
+  "Column1": "DM - Neuro Anaesthesia"
+ },
+ {
+  "Column1": "DM - Paediatric Nephrology"
+ },
+ {
+  "Column1": "DM - Reproductive Medicine"
+ },
+ {
+  "Column1": "DM - Infectious Disease"
+ },
+ {
+  "Column1": "DM - Paediatric Oncology"
+ },
+ {
+  "Column1": "DM - Geriatric Mental Health"
+ },
+ {
+  "Column1": "DM - Paediatric Critical Care"
+ },
+ {
+  "Column1": "DM - Paediatric Haematology Oncology"
+ },
+ {
+  "Column1": "DM - Paediatric and Neonatal Anaesthesia"
+ },
+ {
+  "Column1": "DM - Clinical Pharmacology"
+ },
+ {
+  "Column1": "DM - Clinical Haematology"
+ },
+ {
+  "Column1": "DM - Pulmonary Medicine"
+ },
+ {
+  "Column1": "DM - Neuro Radiology"
+ },
+ {
+  "Column1": "DM - Nephrology"
+ },
+ {
+  "Column1": "DM - Neonatology"
+ },
+ {
+  "Column1": "DM - Oncology"
+ },
+ {
+  "Column1": "DM - Gastroenterology"
+ },
+ {
+  "Column1": "DM - Cardiology"
+ },
+ {
+  "Column1": "DM - Infectious Diseases"
+ },
+ {
+  "Column1": "DM - Hepatology"
+ },
+ {
+  "Column1": "DM - Immunology"
+ },
+ {
+  "Column1": "DM - Pediatrics Gastroenterology"
+ },
+ {
+  "Column1": "DM - Pediatrics Cardiology"
+ },
+ {
+  "Column1": "M.Ch - Endocrine Surgery"
+ },
+ {
+  "Column1": "M.Ch. - Hand and Micro Surgery"
+ },
+ {
+  "Column1": "M.Ch. - Hand Surgery"
+ },
+ {
+  "Column1": "M.Ch. - Head and Neck Surgery"
+ },
+ {
+  "Column1": "M.Ch - Vascular Surgery"
+ },
+ {
+  "Column1": "M.Ch - Cardio Thoracic Surgery"
+ },
+ {
+  "Column1": "M.Ch - Cardio Thoracic and Vascular Surgery"
+ },
+ {
+  "Column1": "M.Ch - Neuro Surgery"
+ },
+ {
+  "Column1": "M.Ch - Paediatric Surgery"
+ },
+ {
+  "Column1": "M.Ch - Plastic Surgery"
+ }
+],
+"Table 2":[
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.Ch - Surgical Oncology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.Ch - Thoracic Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.Ch - Hepato Pancreato Biliary Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.Ch - Urology\/Genito-Urinary Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.Ch - Gynaecological Oncology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.Ch - Pediatric Cardio-Thoracic Vascular Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "FCPS Fellowship of the College of Physicians and Surgeons (WITH BASIC DEGREE AS MBBS)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "F.C.P.S.(Medicine)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "F.C.P.S.(Pathology)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "F.C.P.S.(Surgery)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "F.C.P.S.(Mid. and Gynae)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "F.C.P.S.(Ophthalmology)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC Post-Doctoral Certificate Courses (WITH BASIC DEGREE AS MBBS)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Gastro-Radiology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Cardiac-Anaesthesia"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Neuro-Anaesthesia"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Organ Transplant Anaesthesia"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Paediatric Endocrinology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Critical Care Medicine"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Paediatric Gastroenterology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Laboratory Immunology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Infectious Diseases"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Nuclear Nephrology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Renal Pathology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Neuro-Radiology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Aphaeresis Technology and Blood Component Therapy"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Pain Management"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Haemato-Oncology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Paediatric Endocrinology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Paediatric ENT"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Interventional Radiology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PDCC - Spine Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "ALLOPATHY DENTAL DEGREES"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "B. D. S."
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Prosthodontics and Crown and Bridge"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Periodontology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Oral and Maxillofacial Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Conservative and Endodontics"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Orthodontics and Dentofacial Orthopaedics"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Oral Pathology and Microbiology and Forensic Odontology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Public Health Dentistry"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Paediatric and Preventive Dentistry"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "MDS - Oral Medicine and Radiology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Prosthodontics and Crown and Bridge"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Periodontology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Oral and Maxillofacial Surgery"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Conservative and Endodontics"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Orthodontics and Dentofacial Orthopaedics"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Oral Pathology and Microbiology and Forensic Odontology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Public Health Dentistry"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Paediatric and Preventive Dentistry"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "PG Diploma in Oral Medicine and Radiology"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "AYUSH DEGREES"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "B.A.M.S"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "B.H.M.S"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "BNYS (Bachelor of Naturopathy and Yogic Sciences"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "B.S.M.S"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "BTMS (Bachelor in Tibetan Medical System or Amchi Chikitsa Acharya)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "B.U.M.S"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "POST GRADUATE"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.D. (Ayurved)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.D. (Homoeopathy)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.D. (Unani Medicine)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "M.D. (Siddha)"
+ },
+ {
+  "M.Ch - Surgical Gastroenterology\/G.I. Surgery": "Any other AYUSH Degree (only if recognised by Central\/State Govt\/Regulatory Council)"
+ }
+]
+}

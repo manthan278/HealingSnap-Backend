@@ -1,0 +1,245 @@
+{% extends "common/base.html" %}
+{% block title %} Dispute Cases {% endblock %}
+{% block custom_css %}
+<link href="{{ url_for('static', path='super_admin/css/select2.css') }}" rel="stylesheet"/>
+<style>
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top:7px !important;
+    }
+   
+</style>
+{% endblock %}
+{% block content %}
+
+
+    <div class="container-fluid">
+
+            <h1 class="h3 mb-2 text-gray-800">Dispute Cases</h1>
+
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body" style="box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3);">
+                    <div class="table-responsive">
+                        <table cellspacing="0" class="table table-bordered" data-ordering="false" id="dispute-data"
+                               width="100%">
+                            <thead>
+                                <tr>
+                                    <th>Appointment Date</th>
+                                    <th>Patient Name</th>
+                                    <th>Doctor Name</th>
+                                    <th>Dispute Reason</th>
+                                    <th>Status</th>
+                                    <th style="width: 100px;">Admin Note</th>
+                                    <th style="width: 100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+    <div class="modal fade" id="markAsRead" tabindex="-1" role="dialog" aria-labelledby="markAsReadLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mark as Completed</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="appointmentId">
+                <div class="form-group">
+                    <label for="completionNote">Completion Note:</label>
+                    <textarea class="form-control" id="completionNote" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmMarkCompleted">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+
+{% block custom_js %}
+<script>
+let table = null;
+
+function initializeDisputeTable() {
+    if (table !== null) {
+        table.destroy();  // Destroy old instance if it exists
+        $('#dispute-data').empty();  // Clear table HTML if necessary
+    }
+
+    table = $('#dispute-data').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: '/admin/disputed-appointments',
+            type: 'GET',
+            data: function (d) {
+                d.page = (d.start / d.length) + 1;
+                d.per_page = d.length;
+            }
+        },
+        columnDefs: [{ className: 'des-wrap text-truncate', targets: [5] }],
+        columns: [
+            { data: 'appointment_date' },
+            { data: 'patient_name' },
+            { data: 'doctor_name' },
+            { data: 'dispute_reason' },
+            {
+                data: "status", 
+                title: "Status", 
+                orderable: true,
+                render: (data, type, row) => {
+                    let statusClass, statusText;
+                    switch (row.status) {
+                        case "pending":
+                            statusClass = 'warning';
+                            statusText = 'Pending';
+                            break;
+                        case "confirmed":
+                            statusClass = 'primary';
+                            statusText = 'Confirmed';
+                            break;
+                        case "refunded":
+                            statusClass = 'danger';
+                            statusText = 'Refunded';
+                            break;
+                        case "completed":
+                            statusClass = 'success';
+                            statusText = 'Completed';
+                            break;
+                        case "in_dispute":
+                            statusClass = 'info';
+                            statusText = 'Dispute';
+                            break;
+                        default:
+                            statusClass = 'light';
+                            statusText = 'Unknown';
+                    }
+                    return `<span class="badge badge-${statusClass} p-1">${statusText}</span>`;
+                }
+            },
+            { data: 'admin_note', render: (data) => {
+                return `<span class="des-wrap text-truncate" title="${data}">${data}</span>`;
+            } },
+            {
+                data: 'actions',
+                orderable: false,
+                searchable: false,
+                render: function (data, type, row) {
+                    if(row.status === 'completed' || row.status === 'refunded'){
+                        return "N/A"
+                    }
+                    
+                    return `
+                            <button type="button" class="btn btn-success btn-circle btn-sm mark-completed" title="Mark As Completed" data-toggle="modal" data-target="#markAsRead" data-id="${row.appointment_id}">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button type="button" class="btn btn-danger btn-circle btn-sm mark-resolved" title="Mark As Resolved" data-id="${row.appointment_id}" data-reason="${row.dispute_reason}">
+                                <i class="fa fa-times-circle"></i>
+                            </button>
+                    `;
+                }
+            }
+        ],
+        ordering: false,
+        language: {
+            emptyTable: "No Dispute Cases"
+        }
+    });
+}
+
+$(document).ready(function () {
+    initializeDisputeTable();
+
+    // Unbind any existing event handlers to prevent duplicate bindings
+    $('#dispute-data').off('click', '.mark-completed');
+    $('#dispute-data').off('click', '.mark-resolved');
+
+    $('#dispute-data').on('click', '.mark-completed', function (e) {
+        e.preventDefault();
+        let appointmentId = $(this).data('id');
+        $('#appointmentId').val(appointmentId);
+        $('#completionNote').val('');
+        $('#markAsRead').modal('show');
+    });
+
+    $('#confirmMarkCompleted').off('click').on('click', function () {
+        let appointmentId = $('#appointmentId').val();
+        let completionNote = $('#completionNote').val();
+
+        $.ajax({
+            url: `/admin/appointments/${appointmentId}/update-status`,
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                status: "completed",
+                note: completionNote
+            }),
+            success: function (response) {
+                $('#markAsRead').modal('hide');
+                table.ajax.reload(null, false);  // This should only trigger one request
+            },
+            error: function () {
+                alert('Failed to update appointment status.');
+            }
+        });
+    });
+
+    $('#dispute-data').on('click', '.mark-resolved', function (e) {
+        e.preventDefault();
+        let appointmentId = $(this).data('id');
+        let note = $(this).data('reason')
+
+        if (confirm("Are you sure you want to mark this appointment as Resolved?")) {
+            $.ajax({
+                url: `/admin/appointments/${appointmentId}/update-status`,
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    status: "refunded",
+                    note: note
+                }),
+                success: function (response) {
+                    table.ajax.reload(null, false);  // This should only trigger one request
+                },
+                error: function () {
+                    alert('Failed to update appointment status.');
+                }
+            });
+        }
+    });
+});
+</script>
+{% endblock %}
+
+

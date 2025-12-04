@@ -1,0 +1,182 @@
+#chat-container {
+  padding: 10px;
+  height: calc(100vh - 370px);
+  overflow: overlay;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+}
+
+.chat-heading {
+  margin: 0;
+  padding: 1.2rem 1rem;
+}
+
+.message {
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 5px;
+  max-width: 70%;
+}
+.message a {
+  color: #fff;
+  text-decoration: underline;
+}
+.incoming {
+  background-color: #a1d6e2;
+  align-self: flex-start;
+}
+.outgoing {
+  background-color: #0082b9;
+  color: white;
+  align-self: flex-end;
+}
+.sendText{
+  cursor: pointer;
+  background-color: transparent;
+  border: 0px;
+}
+.message-input {
+  width: calc(100% - 25px);
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  height: 50px;
+  border-radius: 50px;
+  border: 1px solid #bdbdbd;
+  margin-bottom: 10px;
+  padding-right: 150px;
+}
+
+.message-text {
+ word-wrap: break-word;
+}
+
+.message-input:focus,
+.message-input:focus-visible {
+  border: 1px solid #bdbdbd;
+}
+.chat-list {
+  border-right: 1px solid #bdbdbd;
+  overflow: auto;
+}
+.chat-container {
+  background-color: #fff;
+  width: 100%;
+}
+.chat-list-user {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 15px;
+  width: 100%;
+  border-bottom: 1px solid #bdbdbd;
+}
+.chat-list-user h5 {
+  margin: 0;
+  font-size: 16px;
+  align-self: baseline;
+}
+.chat-list-user.active {
+  background: #0082b92b;
+  border-right: 2px solid #0082b9;
+}
+.chat-list-user img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.user-info {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 15px;
+  width: 100%;
+  border-bottom: 1px solid #bdbdbd;
+}
+.user-info h5 {
+  margin: 0;
+  font-size: 16px;
+}
+.user-info.active {
+  background: #0082b92b;
+  border-right: 2px solid #0082b9;
+}
+.user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.chat-message {
+  background-image: url("../images/chat-background.png");
+  background-color: #feffff;
+}
+.chat-input-box {
+  position: relative;
+}
+.chat-image-uploaded {
+  cursor: pointer;
+}
+.chat-input-upload {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+}
+.chat-input-upload label {
+  cursor: pointer;
+  padding-right: 10px;
+  margin: 0;
+}
+.chat-input-upload .fas {
+  font-size: 20px;
+  color: #0082b9;
+}
+
+.chat-container .message-time {
+  font-size: 12px;
+}
+.btnChat{
+  background: transparent;
+  border: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.btnChat .show {
+  transform: rotate(180deg);
+}
+.patient-info{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.patient-name-date span{
+  font-size: 14px;
+}
+
+.patients-list{
+  height: calc(100vh - 370px);
+  overflow: overlay;
+  scroll-behavior: smooth;
+}
+
+
+@media only screen and (max-width: 991px) {
+  .chat-list {
+    border: 0;
+    border-bottom: 1px solid #bdbdbd;
+  }
+  .patients-list {
+    max-height: 400px;
+    overflow: auto;
+  }
+}

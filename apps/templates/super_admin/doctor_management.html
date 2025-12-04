@@ -1,0 +1,110 @@
+{% extends "common/base.html" %}
+{% block title %} Doctor Management {% endblock%}
+{% block content %}
+
+
+
+
+
+    <div class="container-fluid">
+
+        <h1 class="h3 mb-2 text-gray-800">Doctor Management</h1>
+
+        <div class="card shadow mb-4">
+
+            <div class="card-body" style="box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3);">
+                <div class="table-responsive">
+                    <table class="table table-bordered" data-order='[[ 4, "desc" ]]' data-ordering="false" id="doctorsTable" width="100%" cellspacing="0">
+                        
+                        
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+       <div class="modal fade" id="DoctorConfirmModal" tabindex="-1" role="dialog" aria-labelledby="doctor_confirm_modal"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="doctor_confirm_modal">Confirm Action</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body-content">
+                    <form class="doctorProfileActionForm">
+                        <input type="hidden" name="action_type" value="">
+                        <input type="hidden" name="profile_id" value="">
+                    </form>
+                    <h6></h6>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="confirmAction" style="min-width: 92px;">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block custom_js %}
+    <script src="{{ url_for('static', path='super_admin/js/doctor.js') }}"></script>
+
+
+<script>
+
+    
+
+    $(document).ready(function () {
+
+        $(".performDoctorAction").on('click', function () {
+            actionType = $(this).data('action');
+            actionValue = $(this).data('action');
+            profileId = $(this).data('profile-id');
+            title = $(this).data('title');
+            heading = $(this).data('heading');
+            button_text = $(this).data('btn-text');
+            $('#doctor_confirm_modal').text(heading);
+            $('#modal-body-content').find('h6').html(title);
+            $('#confirmAction').html(button_text)
+            $('.doctorProfileActionForm').find('input[name="action_type"]').val(actionType);
+            $('.doctorProfileActionForm').find('input[name="profile_id"]').val(profileId);
+        })
+
+        $('#confirmAction').on('click', function () {
+            var formData = new FormData(document.getElementsByClassName('doctorProfileActionForm')[0])
+            tag = '<div class="spinner-border text-light"></div>';
+            $("#confirmAction").html(tag);
+            $.ajax({
+                url: '/admin/update-doctor-verification',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if (response.success) {
+                        location.reload();
+                    }
+                    $('#DoctorConfirmModal').modal('hide');
+                },
+                error: function (xhr, status, error) {
+                    alert("An error occurred: " + error);
+                    $('#DoctorConfirmModal').modal('hide');
+                }
+            });
+            event.preventDefault()
+        });
+    });
+</script>
+
+{% endblock %}
+
+

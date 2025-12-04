@@ -1,0 +1,340 @@
+{% extends "common/base.html" %} {% block title %} Dashboard {% endblock %} {%
+block custom_css %}
+<link
+  href="{{ url_for('static', path='super_admin/css/select2.css') }}"
+  rel="stylesheet"
+/>
+<style>
+  @media (max-width: 768px) {
+    .select2-container {
+      width: 100% !important;
+    }
+    .select2-selection {
+      width: 100% !important;
+    }
+  }
+
+  .light-color {
+    color: #0082b969;
+  }
+
+  .select2-hidden-accessible {
+    border: 0 !important;
+    clip: rect(0 0 0 0) !important;
+    -webkit-clip-path: inset(50%) !important;
+    clip-path: inset(50%) !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: relative !important;
+    width: 1px !important;
+    white-space: nowrap !important;
+  }
+
+
+</style>
+{% endblock %} {% block content %}
+
+<div id="wrapper">
+  <div id="content-wrapper" class="d-flex flex-column">
+    <div id="content">
+      <div class="container-fluid">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4">
+          <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+        </div>
+
+        <form class="d-flex form-responsive flex-wrap align-items-end w-100">
+          <div class="d-flex form-responsive flex-wrap align-items-end form-report-inline">
+            <div class="form-group pr-0 pr-sm-3 mb-1">
+              <label for="doctors" class="mr-1">Doctors</label>
+              <select
+                class="form-control select2"
+                id="doctors"
+                style="width: auto; padding-right: 25px"
+                multiple="multiple"
+              >
+                <option value="">Select</option>
+                
+                {% for doctor in doctors %}
+                <option value="{{doctor.id}}">
+                  {{doctor.user.full_name|capitalize}}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group pr-0 pr-lg-3 mb-1">
+              <label for="patients" class="mr-1">Patients</label>
+              <select
+                class="form-control select2"
+                id="patients"
+                style="width: auto; padding-right: 25px"
+                multiple="multiple"
+              >
+                <option value="">Select</option>
+                {% for patient in patients %}
+                <option value="{{patient.id}}">
+                  {{patient.user.full_name|capitalize}}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group mb-1 pr-0 pr-sm-3">
+              <label for="startDate" class="mr-1">Start Date</label>
+              <input type="date" class="form-control" id="startDate" />
+            </div>
+            <div class="form-group mb-1 pr-0 pr-lg-3">
+              <label for="endDate" class="mr-1">End Date</label>
+              <input type="date" class="form-control" id="endDate" />
+            </div>
+                     
+            
+            <div class="form-group pr-0 mb-1 pr-sm-3">
+              <label for="payment_status" class="mr-1">Payment Status</label>
+              <select
+                class="form-control"
+                id="payment_status"
+                style="width: 150px; padding-right: 25px"
+              >
+                <option value="" selected>Select</option>
+                <option value="paid">Paid</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex">
+          <button
+            type="button"
+            id="generateReportBtn"
+            class="btn btn-success mx-2 mb-1"
+          >
+            Generate Report
+          </button>
+          <button
+            type="button"
+            id="resetFiltersBtn"
+            class="btn btn-danger mx-2 mb-1"
+          >
+            Reset Filters
+          </button>
+        </div>
+        </form>
+
+        <div class="row mt-2 doctors-info">
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+              <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                    <div
+                      class="text-xs font-weight-bold text-primary text-uppercase mb-1"
+                    >
+                      Total Amount Received
+                      <span class="light-color"> (Including Charges) </span>
+                    </div>
+                    <div
+                      class="h5 mb-0 font-weight-bold text-gray-800 totalReceived"
+                    >
+                      0
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+              <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                    <div
+                      class="text-xs font-weight-bold text-warning text-uppercase mb-1"
+                    >
+                      Total Amount Paid
+                    </div>
+                    <div
+                      class="h5 mb-0 font-weight-bold text-gray-800 totalPaid"
+                    >
+                      0
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+              <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                    <div
+                      class="text-xs font-weight-bold text-success text-uppercase mb-1"
+                    >
+                      Total Earnings
+                    </div>
+                    <div
+                      class="h5 mb-0 font-weight-bold text-gray-800 totalEarnings"
+                    >
+                      0
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+              <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                    <div
+                      class="text-xs font-weight-bold text-info text-uppercase mb-1"
+                    >
+                      Amount To Pay
+                    </div>
+                    <div
+                      class="h5 mb-0 font-weight-bold text-gray-800 amountPay"
+                    >
+                      0
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-2 patients-info d-none">
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+              <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                    <div
+                      class="text-xs font-weight-bold text-primary text-uppercase mb-1"
+                    >
+                      Total Amount Paid
+                    </div>
+                    <div
+                      class="h5 mb-0 font-weight-bold text-gray-800 totalPaid"
+                    >
+                      0
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+              <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                    <div
+                      class="text-xs font-weight-bold text-warning text-uppercase mb-1"
+                    >
+                      Total Wallet Used
+                    </div>
+                    <div
+                      class="h5 mb-0 font-weight-bold text-gray-800 walletUsed"
+                    >
+                      0
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="onLoadMessage text-center">
+          <h5>Please apply filters to see the results.</h5>
+        </div>
+
+        <div class="row mt-4 data-table d-none">
+          <div
+            class="col-sm-12 mx-3 mb-3 justify-content-end actions-div d-flex"
+          >
+            <button
+              type="button"
+              id="pay-dues"
+              class="btn btn-primary mx-2 d-none"
+            >
+              Pay Dues
+            </button>
+            <button
+              type="button"
+              id="export-excel"
+              class="btn btn-success mx-2 d-none"
+            >
+              Export Excel
+            </button>
+          </div>
+          <div class="card w-100">
+            <div
+              class="card-body"
+              style="box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3)"
+            >
+              <div class="table-responsive">
+                <table
+                  cellspacing="0"
+                  class="table table-bordered"
+                  data-ordering="false"
+                  id="reports-data"
+                  width="100%"
+                >
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top">
+  <i class="fas fa-angle-up"></i>
+</a>
+{% endblock %} {% block custom_js %}
+<script
+  type="module"
+  src="{{ url_for('static', path='super_admin/js/reports.js') }}"
+></script>
+<script>
+  $(document).ready(function () {
+    $("#doctors").select2({
+      
+    });
+    $("#patients").select2({
+    });
+
+  
+    
+
+  });
+</script>
+
+{% endblock %}

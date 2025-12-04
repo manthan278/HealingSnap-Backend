@@ -1,0 +1,138 @@
+{% extends "common/base.html" %}
+{% block title %} User Management {% endblock%}
+{% block content %}
+
+<!-- Page Wrapper -->
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-2 text-gray-800">User Management</h1>
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+            <div class="row justify-content-end mb-3">
+                <button type="button"
+                                class="btn btn-md btn-info createUser"
+                                title="Edit"
+                                data-toggle="modal"                                
+                                data-target="#userModal"                                
+                        >
+                        Create User
+                    </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered" id="userDatatable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Role</th>
+                            <th>Status</th>                            
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    {% for user in users %}
+                    <tr data-id="{{user.id}}">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                           
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No users found</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="userModal" tabindex="-1" role="dialog" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalLabel"></h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="userDetails">
+                    <input type="hidden" name="action" value="create">
+                    <div class="form-group">
+                        <label for="fullName">Full Name*</label>
+                        <input type="text" class="form-control" name="full_name" id="fullName" aria-describedby="fullName" placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" class="form-control" name="email" id="email" aria-describedby="email" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password*</label>
+                        <input type="password" class="form-control" name="password" id="password" aria-describedby="password" placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password*</label>
+                        <input type="password" class="form-control" name="confirm_password" id="confirm_password" aria-describedby="confirm_password" placeholder="Confirm your password">
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-6 col-sm-3 col-lg-2">
+                            <label for="countryCode">Country Code*</label>
+                            <select class="form-control" id="countryCode" name="country_code">
+                                <option value="+91">+91</option>                                
+                            </select>
+                        </div>
+                        <div class="col-6 col-sm-9 col-lg-10">
+                            <label for="mobileNumber">Mobile Number*</label>
+                            <input type="number" class="form-control" name="mobile_number" id="mobileNumber" aria-describedby="mobileNumber" placeholder="Enter mobile number">
+                        </div>                        
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">User Role*</label>
+                        <select class="form-control" id="userRole" name="role">
+                          <option value="support_admin">Support</option>
+                          <option value="emp_admin">Finance</option>                          
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="userStatus">Status</label>
+                        <select class="form-control" id="userStatus" name="is_active">
+                          <option value="active">Active</option>
+                          <option value="inactive">Inactive</option>                          
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div class="formServerErrors">
+                    <span class="" id="serverError"></span>
+                </div>
+                <div class="modalButtons">
+                    <button type="button" class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="formSubmit"></button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block custom_js %}
+<script src="{{ url_for('static', path='super_admin/js/user_management.js') }}"></script>
+{% endblock %}

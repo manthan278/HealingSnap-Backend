@@ -1,0 +1,236 @@
+{
+  "specialties": [
+    {
+      "id": 1,
+      "name": "Accident and emergency medicine"
+    },
+    {
+      "id": 2,
+      "name": "Allergology"
+    },
+    {
+      "id": 3,
+      "name": "Anaesthetics"
+    },
+    {
+      "id": 4,
+      "name": "Biological hematology"
+    },
+    {
+      "id": 5,
+      "name": "Cardiology"
+    },
+    {
+      "id": 6,
+      "name": "Child psychiatry"
+    },
+    {
+      "id": 7,
+      "name": "Clinical biology"
+    },
+    {
+      "id": 8,
+      "name": "Clinical chemistry"
+    },
+    {
+      "id": 9,
+      "name": "Clinical neurophysiology"
+    },
+    {
+      "id": 10,
+      "name": "Clinical radiology"
+    },
+    {
+      "id": 11,
+      "name": "Dental, oral and maxillo-facial surgery"
+    },
+    {
+      "id": 12,
+      "name": "Dermato-venerology"
+    },
+    {
+      "id": 13,
+      "name": "Dermatology"
+    },
+    {
+      "id": 14,
+      "name": "Endocrinology"
+    },
+    {
+      "id": 15,
+      "name": "Gastro-enterologic surgery"
+    },
+    {
+      "id": 16,
+      "name": "Gastroenterology"
+    },
+    {
+      "id": 17,
+      "name": "General hematology"
+    },
+    {
+      "id": 18,
+      "name": "General Practice"
+    },
+    {
+      "id": 19,
+      "name": "General surgery"
+    },
+    {
+      "id": 20,
+      "name": "Geriatrics"
+    },
+    {
+      "id": 21,
+      "name": "Immunology"
+    },
+    {
+      "id": 22,
+      "name": "Infectious diseases"
+    },
+    {
+      "id": 23,
+      "name": "Internal medicine"
+    },
+    {
+      "id": 24,
+      "name": "Laboratory medicine"
+    },
+    {
+      "id": 25,
+      "name": "Maxillo-facial surgery"
+    },
+    {
+      "id": 26,
+      "name": "Microbiology"
+    },
+    {
+      "id": 27,
+      "name": "Nephrology"
+    },
+    {
+      "id": 28,
+      "name": "Neuro-psychiatry"
+    },
+    {
+      "id": 29,
+      "name": "Neurology"
+    },
+    {
+      "id": 30,
+      "name": "Neurosurgery"
+    },
+    {
+      "id": 31,
+      "name": "Nuclear medicine"
+    },
+    {
+      "id": 32,
+      "name": "Obstetrics and gynecology"
+    },
+    {
+      "id": 33,
+      "name": "Occupational medicine"
+    },
+    {
+      "id": 34,
+      "name": "Ophthalmology"
+    },
+    {
+      "id": 35,
+      "name": "Orthopaedics"
+    },
+    {
+      "id": 36,
+      "name": "Otorhinolaryngology"
+    },
+    {
+      "id": 37,
+      "name": "Paediatric surgery"
+    },
+    {
+      "id": 38,
+      "name": "Paediatrics"
+    },
+    {
+      "id": 39,
+      "name": "Pathology"
+    },
+    {
+      "id": 40,
+      "name": "Pharmacology"
+    },
+    {
+      "id": 41,
+      "name": "Physical medicine and rehabilitation"
+    },
+    {
+      "id": 42,
+      "name": "Plastic surgery"
+    },
+    {
+      "id": 43,
+      "name": "Podiatric Medicine"
+    },
+    {
+      "id": 44,
+      "name": "Podiatric Surgery"
+    },
+    {
+      "id": 45,
+      "name": "Psychiatry"
+    },
+    {
+      "id": 46,
+      "name": "Public health and Preventive Medicine"
+    },
+    {
+      "id": 47,
+      "name": "Radiology"
+    },
+    {
+      "id": 48,
+      "name": "Radiotherapy"
+    },
+    {
+      "id": 49,
+      "name": "Respiratory medicine"
+    },
+    {
+      "id": 50,
+      "name": "Rheumatology"
+    },
+    {
+      "id": 51,
+      "name": "Stomatology"
+    },
+    {
+      "id": 52,
+      "name": "Thoracic surgery"
+    },
+    {
+      "id": 53,
+      "name": "Tropical medicine"
+    },
+    {
+      "id": 54,
+      "name": "Urology"
+    },
+    {
+      "id": 55,
+      "name": "Vascular surgery"
+    },
+    {
+      "id": 56,
+      "name": "Venereology"
+    },
+    {
+      "id": 57,
+      "name": "Psychologist"
+    },
+    {
+      "id": 58,
+      "name": "Psychiatrist"
+    }
+  ]
+}

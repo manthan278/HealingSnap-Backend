@@ -1,0 +1,174 @@
+{% extends "common/base.html" %}
+{% block title %} Banner Management {% endblock%}
+{% block custom_css %}
+    <link href="{{ url_for('static', path='super_admin/css/select2.css') }}" rel="stylesheet" />
+<style>
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top:7px !important;
+    }
+    .link_wraper {
+    color: #858796;
+    text-decoration: none;
+    }
+    .link_wraper:hover {
+    color: #0082B9;
+    text-decoration: none;
+    }
+</style>
+{% endblock %}
+{% block content %}
+
+
+        <div class="container-fluid">
+
+            <h1 class="h3 mb-2 text-gray-800">Banner Management</h1>
+
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <div style="text-align: right;">
+                            <button class="btn btn-primary mb-3" id="createBannerButton">Create Banner</button>
+                        </div>
+                        <table class="table table-bordered" id="bannerDataTable" data-ordering="false" width="100%" cellspacing="0">
+                            
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Create/Edit Banner Modal -->
+    <div class="modal fade" id="bannerModal" tabindex="-1" role="dialog" aria-labelledby="bannerModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" >
+                <div class="modal-header">
+                    <h5 class="modal-title"><b id="bannerModalLabel">Create Banner</b></h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="bannerForm">
+                        <input type="hidden" id="bannerId" name="banner_id">
+                        <div class="modal-body">
+                            
+                            <div class="form-group">
+                                <label> Upload Banner Image:</label>
+                                <input type="file" class="form-control form-file-input" style="height: 44px;" name="file" id="bannerImage" accept="image/jpeg, image/png, image/jpg, image/webp" required>
+                            </div>
+                            <div class="mt-1 d-none" id="previewContainer">
+                                <img id="imagePreview" src="" alt="Image Preview " style="display: block; max-width: 100%; height: 80px; object-fit: contain;">
+                            </div>
+                            <div class="form-group">
+                            <label>Order:</label>
+                            <input type="number" name="order"  class="form-control" placeholder="Please enter the order number" maxlength="9" required>
+                            </div>
+                            <div class="form-group">
+                            <label>Display Screen:</label>
+                            <select name="display_screen" id="displayScreen" class="form-control" required>
+                                <option value="">Select</option>
+                                {% for key, tab in tabs.items() %}
+                                    <option value="{{key}}" data-footer="{{tab.footer}}">{{tab.label}}</option>
+                                {% endfor %}
+                            </select>
+                            </div>
+                            <div class="form-group">
+                            <label>Display Location:</label>
+                            <select name="location" class="form-control" id="displayLocation" required>
+                                <option value="">Please select the location</option>
+                                <option value="header">Header</option>
+                                <option value="footer" id="footerOption">Footer</option>
+                            </select>
+                            </div>
+                            <label>Redirect Location:</label>
+                            <div class="form-group">
+                                <span style="margin-right: 20px;">
+                                <input type="radio" name="linkType" value="internal" style="cursor: pointer;" id="internalRadio">
+                                            <label style="cursor: pointer;" for="internalRadio">Internal Link</label>
+                                </span>
+                                <span>
+                                <input type="radio" name="linkType" value="external" style="cursor: pointer;" id="externalRadio">
+                                            <label style="cursor: pointer;" for="externalRadio">External Link</label>
+
+                                </span>
+                            </div>
+                            <div class="form-group mb-0" id="internalLinkGroup" style="display: none;">
+                                <label>Internal Link</label>
+                                <select name="internal_link" id="doctor_search" class="form-control js-example-disabled-results">
+                                    <option value="">Please select the internal link</option>
+                                    {% for doctor in doctors %}
+                                        <option value="{{ doctor.id }}">{{ doctor.user.full_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group" id="externalLinkGroup" style="display: none;">
+                                <label>External Link</label>
+                                <input type="url" name="external_link" placeholder="External Link" class="form-control">
+                            </div>
+                        </div>
+                        
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div class="bannerErrors">
+                        <span class="banner_error_msg"></span>
+                    </div>    
+                    <button type="button" class="btn btn-primary" id="udpate_create">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="DoctorbannerModal" tabindex="-1" role="dialog" aria-labelledby="banner_confirm_modal" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="banner_confirm_modal">Confirm Action</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body-content">
+                    <!-- Dynamic content will be injected here -->
+                    <p>Are you sure you want to delete this banner?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger close_file_model" type="button" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="confirm_banner_delete" style="min-width: 92px;">Confirm</button>
+                </div>
+            </div>
+        </div>
+        </div>
+{% endblock %}
+
+{% block custom_js %}
+<script src="{{ url_for('static', path='super_admin/js/banner.js') }}"></script>
+<script>
+    $(document).ready(function() {
+    $('#displayScreen').on('change', function() {
+        const selectedFooter = $('option:selected', this).data('footer');
+        if (selectedFooter === true || selectedFooter === 'True') {
+            $('#footerOption').show();
+        } else {
+            $('#footerOption').hide();
+            $('#displayLocation').val('');
+        }
+    });
+
+    $('#displayScreen').trigger('change');
+});
+</script>
+
+{% endblock %}

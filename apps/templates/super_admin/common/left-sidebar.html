@@ -1,0 +1,115 @@
+{% if current_user.role == "super_admin" %}
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion toggled" id="accordionSidebar">
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url_for('dashboard') }}">
+                <div class="sidebar-brand-icon rotate-n-15"></div>
+                <img class="img-fluid px-3 px-sm-4 mt-3 mb-4 logoImg"
+                                            src="{{url_for('static',path='super_admin/images/HealingSnap-skull.jpeg') }}" alt="...">
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item {% if 'dashboard' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+
+             <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item {% if 'doctors-management' in request.path or 'doctor-profile' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('doctors_management') }}">
+                    <i class="fas fa-user-md"></i>
+                    <span>Doctor Management</span>
+                </a>
+            </li>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item {% if 'patient-management' in request.path or 'patient-profile' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('patient_management') }}">
+                    <i class="fas fa-user"></i>
+                    <span>Patient Management</span>
+                </a>
+            </li>
+             <!-- Divider -->
+             <hr class="sidebar-divider my-0">
+             <li class="nav-item {% if 'banner-management' in request.path  %} active {% endif %}">
+                 <a class="nav-link" href="{{ url_for('banner_management') }}">
+                     <i class="fas fa-image"></i>
+                     <span>Banner Management</span>
+                 </a>
+             </li>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item {% if '/appointment/' in request.path or 'appointment-history' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('appointment_history') }}">
+                    <i class="fas fa-history"></i>
+                    <span>Appointment History</span>
+                </a>
+            </li>
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item {% if '/support' in request.path or 'support' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('support') }}">
+                    <i class="fas fa-headset"></i>
+                    <span>Support</span>
+                </a>
+            </li>
+            <li class="nav-item {% if '/dispute' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('dispute-cases') }}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Dispute Cases</span>
+                </a>
+            </li>
+            <li class="nav-item {% if '/users' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('admin-users-list') }}">
+                    <i class="fas fa-users"></i>
+                    <span>User Mangement</span>
+                </a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+
+        </ul>
+{% elif current_user.role == 'support_admin' %}
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion toggled" id="accordionSidebar">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="javascript:window.location.href=window.location.href">
+        <div class="sidebar-brand-icon rotate-n-15"></div>
+        <img class="img-fluid px-3 px-sm-4 mt-3 mb-4 logoImg"
+                                    src="{{url_for('static',path='super_admin/images/HealingSnap-skull.jpeg') }}" alt="...">
+    </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+    <li class="nav-item {% if '/support' in request.path or 'support' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('support') }}">
+                    <i class="fas fa-headset"></i>
+                    <span>Support</span>
+                </a>
+            </li>
+</ul>
+
+{% else %}
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion toggled" id="accordionSidebar">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url_for('dashboard') }}">
+        <div class="sidebar-brand-icon rotate-n-15"></div>
+        <img class="img-fluid px-3 px-sm-4 mt-3 mb-4 logoImg"
+                                    src="{{url_for('static',path='super_admin/images/HealingSnap-skull.jpeg') }}" alt="...">
+    </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+   <li class="nav-item {% if 'dashboard' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+                <li class="nav-item {% if '/dispute' in request.path %} active {% endif %}">
+                <a class="nav-link" href="{{ url_for('dispute-cases') }}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Dispute Cases</span>
+                </a>
+            </li>
+</ul>
+{% endif %}

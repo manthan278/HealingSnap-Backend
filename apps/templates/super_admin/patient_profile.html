@@ -1,0 +1,378 @@
+{% extends "common/base.html" %}
+{% block title %} Patient Profile {% endblock%}
+{% block custom_css %}
+<link href="{{ url_for('static', path='super_admin/css/select2.css') }}" rel="stylesheet"/>
+
+<style>
+    .validation-error {
+    font-size: 12px;
+    font-weight: 600;
+    color: red;
+    display: block;
+    margin-top: 5px;
+}
+
+.is-invalid {
+    border: 2px solid red !important;
+    background-color: #ffe6e6;
+}
+
+input.is-invalid, select.is-invalid, textarea.is-invalid {
+    background-color: #ffe6e6 !important;
+}
+
+.select2-container--default .select2-selection--multiple {
+    border-radius: 30px;
+    padding: 0.5rem 1rem;
+    font-size: .9rem;
+    height: auto;
+    border-color:#d1d3e2;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--multiple{
+    height: auto;
+}
+
+</style>
+{% endblock %}
+{% block content %}
+<div id="wrapper">
+
+
+    <div class="d-flex flex-column" id="content-wrapper">
+
+        <div id="content">
+
+
+            <div class="container-fluid">
+
+                <h1 class="h3 mb-2 text-gray-800">View Patient Profile</h1>
+
+                <div class="card shadow mb-4">
+                    <div class="parent_wraper">
+
+                    </div>
+
+                    <div class="card-body m-4">
+                        <form class="user" enctype="multipart/form-data" id="profileForm" method="POST">
+                            <input name="user_id" type="hidden" value="{{ patient.id }}">
+                            
+                            <label>Profile Photo</label>
+                            <div class="form-group row">
+
+                                <div class="col-sm-6 col-12 mb-3 mt-0 mb-sm picture-action-wraper common_action_wraper">
+                                    <div>
+                                        <input type="file" id="profile_picture" class="w-100" name="profile_picture" accept="image/*" onchange="validateProfilePicture(this)">
+                                    <br> <span class="text-danger validation-error" id="error_profile_picture"></span>
+
+                                    </div>
+                                    <div class="d-flex flex-column align-items-start">
+                                         <img id="imagePreview" class="mb-1 mt-1 img-thumbnail" src="/{{ patient.patient_profile.profile_picture }}" alt="Profile Picture"
+                                        style="margin-top: 0px; width: 100px; height: 100px; object-fit: contain; display: {{ 'block' if patient.patient_profile.profile_picture else 'none' }};">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group row">
+                                {% if patient.full_name %}
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0 ">
+                                    <label for="full_name">Full Name</label>
+                                    <input class="form-control form-control-user" id="full_name" maxlength="35"
+                                           name="full_name" placeholder="Please enter your full name" type="text"
+                                           value="{{ patient.full_name|capitalize}}">
+                                    <span class="text-danger validation-error" id="error_full_name"></span>
+
+                                </div>
+                                {% endif %}
+                                {% if patient.country_code%}
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="mobile_number">Mobile Number</label>
+                                    <input class="form-control form-control-user" id="mobile_number" maxlength="20"
+                                           name="mobile_number" placeholder="Please enter the mobile number"
+                                           type="text"
+                                           value="{{patient.country_code}} {{patient.mobile_number}}" readonly>
+
+                                </div>
+                                {% endif %}
+                                {% if patient.email %}
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="email">Email</label>
+                                    <input class="form-control form-control-user" id="email" maxlength="35" name="email"
+                                           placeholder="Please enter your email address" type="text"
+                                           value="{{ patient.email }}">
+                                    <span class="text-danger validation-error" id="error_email"></span>
+
+                                </div>
+                                {% endif %}
+                                {% if patient.patient_profile.age %}
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="age">Age</label>
+                                    <input class="form-control form-control-user" id="age" maxlength="10" name="age"
+                                           placeholder="Please enter your age" type="number"
+                                           value="{{ patient.patient_profile.age }}">
+                                </div>
+                                {% endif %}
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="gender">Gender</label>
+                                        <select class="form-control form-control-user" id="gender" name="gender">
+                                            <option value="" disabled selected>Select your gender</option>
+                                            <option value="male" {% if patient.patient_profile.gender == "male" %}selected{% endif %}>Male</option>
+                                            <option value="female" {% if patient.patient_profile.gender == "female" %}selected{% endif %}>Female</option>
+                                            <option value="other" {% if patient.patient_profile.gender == "other" %}selected{% endif %}>Other</option>
+                                        </select>
+                                </div>
+
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="blood_group">Blood Group</label>
+                                    <select class="form-control form-control-user" style="border-radius: 10rem;" id="blood_group" name="blood_group">
+                                        <option value="" disabled >Select your blood group</option>
+                                        <option value="A+" {% if patient.patient_profile.blood_group == "A+" %}selected{% endif %}>A+</option>
+                                        <option value="A-" {% if patient.patient_profile.blood_group == "A-" %}selected{% endif %}>A-</option>
+                                        <option value="B+" {% if patient.patient_profile.blood_group == "B+" %}selected{% endif %}>B+</option>
+                                        <option value="B-" {% if patient.patient_profile.blood_group == "B-" %}selected{% endif %}>B-</option>
+                                        <option value="O+" {% if patient.patient_profile.blood_group == "O+" %}selected{% endif %}>O+</option>
+                                        <option value="O-" {% if patient.patient_profile.blood_group == "O-" %}selected{% endif %}>O-</option>
+                                        <option value="AB+" {% if patient.patient_profile.blood_group == "AB+" %}selected{% endif %}>AB+</option>
+                                        <option value="AB-" {% if patient.patient_profile.blood_group == "AB-" %}selected{% endif %}>AB-</option>
+                                    </select>
+                                </div>
+
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3 mb-sm-0">
+                                    <label for="diseases">Diseases</label><br>
+                                    <select name="patient_diseases" id="diseases" class="form-control select2"
+                                            multiple="multiple">
+                                        <option value="" disabled>Select</option>
+                                        {% for disease in diseases %}
+                                            <option value="{{ disease }}" {% if disease in disease_list %}selected{% endif %}>
+                                                {{ disease }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+
+                                    <div id="otherDiseaseDiv" class="d-none">
+                                        <label for="otherDisease">Specify Other Disease</label>
+                                        <textarea id="otherDisease" name="other_disease" class="form-control form-control-user" style="max-height: 200px; height: auto;">{{ other_disease_value }}</textarea>
+                                    </div>
+                                    <span class="text-danger validation-error" id="error_disease"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3 mb-sm-0">
+                                    <label for="allergy">Allergies</label><br>
+                                    <select name="patient_allergy" id="allergy" class="form-control select2"
+                                            multiple="multiple">
+                                        <option value="" disabled>Select</option>
+                                        {% for allergy in allergies %}
+                                            <option value="{{ allergy }}" {% if allergy in allergy_list %}selected{% endif %}>
+                                                {{ allergy }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <div id="otherAllergyDiv" class="d-none">
+                                        <label for="otherAllergy">Specify Other Disease</label>
+                                        <textarea id="otherAllergy" name="other_allergy" class="form-control form-control-user">{{ other_allergy_value }}</textarea>
+                                    </div>
+                                    <span class="text-danger validation-error" id="error_allergies"></span>
+                                </div>
+                            </div>
+                            {% if patient.patient_profile.address %}
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3 mb-sm-0">
+                                    <label for="address">Address</label><br>
+                                    <textarea class="form-control" id="address" name="address" rows="3">{{ patient.patient_profile.address }}</textarea>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="form-group row" style="justify-content: flex-end;">
+                                <div class="mb-3 mb-sm-0 status_button_wraper p-0 mr-2">
+                                    {% if patient.is_active == False %}
+                                    <button class="btn btn-success approveButton disapprove_warper_{{patient.patient_profile.id}}" data-profile-id="{{patient.patient_profile.id}}" data-target="#PatientConfirmModal"
+                                            data-toggle="modal"
+                                            id="approveButton"
+                                            title="Activate this profile" type="button">
+                                        Active
+                                    </button>
+                                    {% endif %}
+                                    {% if patient.is_active == True %}
+                                    <button class="btn btn-danger disapproveButton disapprove_warper_{{patient.patient_profile.id}}" data-profile-id="{{patient.patient_profile.id}}" data-target="#PatientConfirmModal"
+                                            data-toggle="modal"
+                                            id="disapproveButton"
+                                            title="Inactivate this profile" type="button">
+                                        Deactivate
+                                    </button>
+                                    {% endif %}
+                                </div>
+                                <div class="mb-3 mb-sm-0 text-left status_button_wraper p-0">
+                                    <button class="btn btn-primary btn-block" id="patient_profile_update"
+                                            type="submit">
+                                        Update Profile
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+
+<div aria-hidden="true" aria-labelledby="patient_confirm_modal" class="modal fade" id="PatientConfirmModal" role="dialog"
+     tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="patient_confirm_modal">Confirm Action</h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger close_file_model" data-dismiss="modal" type="button">Cancel</button>
+                <button class="btn btn-primary" id="confirmAction" style="min-width: 92px;">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block custom_js %}
+
+
+<script type="module">
+
+
+    $(document).ready(function () {
+
+        $('#diseases').select2({
+            placeholder: "Select",
+            allowClear: true,
+            width: '100%',
+            tags: false
+        });
+
+        $('#allergy').select2({
+            placeholder: "Select",
+            allowClear: true,
+            width: '100%',
+            tags: false
+        })
+
+        var actionType = "";
+        let profileId = null;
+        let tag = null;
+        // When the approve button is clicked
+        $('#approveButton').on('click', function () {
+            actionType = "approve";
+            profileId = $(this).data('profile-id');
+            $('#patient_confirm_modal').text("Confirm Profile");
+            $('#modal-body-content').html("Are you sure you want to activate this profile?");
+            $('#confirmAction').removeClass('btn-danger').addClass('btn-success').text('Activate');
+        });
+
+        // When the disapprove button is clicked
+        $('#disapproveButton').on('click', function () {
+            actionType = "disapprove";
+            profileId = $(this).data('profile-id');
+            $('#patient_confirm_modal').text("Confirm Profile");
+            $('#modal-body-content').html("Are you sure you want to Deactivate this profile?");
+            $('#confirmAction').removeClass('btn-success').addClass('btn-danger').text('Deactivate');
+        });
+
+        $('#confirmAction').on('click', function () {
+            if (actionType === "" & profileId == "") {
+                return; // No action selected
+            }
+
+            var formData = new FormData();
+            formData.append('action', actionType);
+            formData.append('profile_id', profileId);
+            // Perform AJAX request based on actionType
+            tag = '<div class="spinner-border text-light"></div>';
+            $("#confirmAction").html(tag);
+            $.ajax({
+                url: '/admin/update-patient-verification',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if (response.success) {
+                        location.reload();
+                    }
+                    $('#PatientConfirmModal').modal('hide');
+                },
+                error: function (xhr, status, error) {
+                    alert("An error occurred: " + error);
+                    $('#PatientConfirmModal').modal('hide');
+                }
+            });
+        });
+
+        function toggleOtherDiseaseField() {
+            let isOtherSelected = $('#diseases option[value="Other"]').is(':selected');
+            if (isOtherSelected) {
+                $('#otherDiseaseDiv').removeClass('d-none');
+            }
+            else
+            {
+                $('#otherDiseaseDiv').addClass('d-none');
+                $('#otherDisease').val('');
+            }
+        }
+
+        function toggleOtherAllergyField() {
+            let isOtherSelected = $('#allergy option[value="Other"]').is(':selected');
+            if (isOtherSelected) {
+                $('#otherAllergyDiv').removeClass('d-none');
+            }
+            else
+            {
+                $('#otherAllergyDiv').addClass('d-none');
+                $('#otherAllergy').val('');
+            }
+        }
+
+        toggleOtherDiseaseField();
+        toggleOtherAllergyField();
+
+        $('#diseases').on('change', function() {
+            toggleOtherDiseaseField();
+        });
+
+        $('#allergy').on('change', function(){
+            toggleOtherAllergyField();
+
+        })
+    });
+
+
+
+
+</script>
+
+
+{% endblock %}
+
+

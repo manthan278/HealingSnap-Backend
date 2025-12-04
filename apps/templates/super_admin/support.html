@@ -1,0 +1,463 @@
+{% extends "common/base.html" %} {% block title %} Support {% endblock%} {%
+block content %} {% block custom_css %}
+<link
+  href="{{ url_for('static', path='super_admin/css/support-chat.css') }}?1"
+  rel="stylesheet"
+/>
+{% endblock %}
+
+<div id="wrapper">
+  <div class="d-flex flex-column" id="content-wrapper">
+    <div id="content">
+      <div class="container-fluid">
+        <h1 class="h3 mb-2 text-gray-800 text-center">Support Chat</h1>
+        <div class="chat-container">
+          <div class="row w-100 m-0">
+            <div class="col-lg-3 chat-list p-0">
+              <button class="btnChat chat-heading" id="chatListAccordin">
+                <h3 class="">Chat History</h3>
+                <i class="fas fa-chevron-down d-block d-lg-none"></i>
+              </button>
+              <div class="d-none d-lg-block patients-list">
+                {% for patient in patients %}
+                <button
+                  class="chat-list-user"
+                  id="{{patient.user_id}}"
+                  data-thread-id="{{patient.thread_id}}"
+                >
+                  <img
+                    src="{% if patient.profile_picture_url %}{{patient.profile_picture_url}}{% else %}{{url_for('static',path='super_admin/images/ic_empty_profile_new.jpg') }} {% endif %}"
+                  />
+                  <div class="patient-info">
+                    <div class="d-flex align-items-center patient-name-date justify-content-between flex-wrap">
+                      <h5>{{patient.name|capitalize}}</h5>
+                      <span>{{patient.thread_date_time}}</span>
+                    </div>
+                    <small style="align-self: baseline;align-items: start;">Agent:{{patient.member}}</small>
+                  </div>  
+                </button>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="col-lg-9 p-0">
+              <div class="chat-message">
+                <div
+                  class="user-info d-flex align-items-center"
+                  id="patient-chat"
+                >
+                  <div class="row w-100 m-0">
+                    <div class="col-md-9 p-0 d-flex align-items-center">
+                      <img
+                        src="{{url_for('static',path='super_admin/images/ic_empty_profile_new.jpg') }}"
+                      />
+                      <h5 id="user-name"></h5>
+                    </div>
+                    <div class="col-md-3 text-right">
+                      <button class="btn btn-primary d-none" id="leaveChat">
+                        Leave Chat
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div id="chat-container" class="w-100"></div>
+                <div class="opacity-50 text-center">
+                  <p id="end-message"></p>
+                </div>
+                <div class="chat-input-box">
+                  <input
+                    type="text"
+                    id="message-input"
+                    class="message-input"
+                    placeholder="Type a message..."
+                    data-patient-id=""
+                  />
+                  <div class="chat-input-upload">
+                    <label for="fileInput" class="pr-3">
+                      <input
+                        type="file"
+                        id="fileInput"
+                        class="d-none"
+                        multiple
+                        accept="application/pdf"
+                        data-patient-id=""
+                      />
+                      <i class="fas fa-file"></i>
+                    </label>
+                    <label for="imageInput" class="pr-3">
+                      <input
+                        type="file"
+                        id="imageInput"
+                        class="d-none"
+                        multiple
+                        accept="image/png, image/jpeg, image/jpg"
+                        data-patient-id=""
+                      />
+                      <i class="fas fa-image"></i>
+                    </label>
+                    <button class="sendText" id="sendMsg">
+                    <i class="fas fa-paper-plane pr-3"></i>
+                  </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmation</h5>
+          <button type="button" class="close" data-dismiss="modal">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">Are you sure you want to leave this page?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal">
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="confirmLeave"
+            data-patient-id=""
+          >
+            Yes, Leave
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--image perview-->
+  <div class="modal fade" id="imageModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="imageModalLabel">Image Preview</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="modalImage" class="img-fluid" alt="Preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top">
+  <i class="fas fa-angle-up"></i>
+</a>
+{% endblock %} {% block custom_js %}
+
+<script type="module">
+  import {
+    displayFile,
+    setImage,
+    displayMessage,
+  } from "../static/super_admin/js/websocket.js";
+
+  $(document).ready(function () {
+    let currentPage = 1;
+    let threadId, patientId;
+    let allMessagesLoaded = false;
+    let isAtBottom = true;
+    let fromQueryParams = false;
+
+    // users listing pagination params
+    let isLoading = false; 
+    let allDataLoaded = false;
+    let offset = 0;
+    let limit = 10;
+
+    
+
+    $(document).on("click", ".chat-list-user", function () {
+      $("#chat-container").html("");
+
+      $('#end-message').text('')
+      $(".chat-list-user").removeClass("active");
+
+      $(this).addClass("active");
+
+      threadId = $(this).attr("data-thread-id");
+      patientId = $(this).attr("id");
+      const patientIdFromQuery = getQueryParam("patientId");
+      if (patientId !== patientIdFromQuery) {
+        fromQueryParams = false;
+      } 
+      else {
+        fromQueryParams = true;
+        const messageInput = $(`[data-patient-id='${patientId}'][data-thread-id='${threadId}']`).closest('.chat-input-box');
+        console.log(messageInput, "()()()");
+        
+        if (messageInput.length > 0){
+          console.log("here")
+
+          messageInput.removeClass("d-none");
+
+        }
+        else{
+          console.log("here")
+          $(document).find('.chat-input-box').addClass("d-none");
+
+        }
+
+        $("#leaveChat").removeClass("d-none");
+      }
+      currentPage = 1;
+      allMessagesLoaded = false;
+      isAtBottom = true;
+      let fullName = $(this).find("h5").text();
+      let imgUrl = $(this).find("img").attr("src");
+      $("#user-name").text(fullName);
+      
+      if (imgUrl) {
+        $("#patient-chat").find("img").attr("src", imgUrl);
+      }
+      if (!threadId) {
+        return
+      }
+      else {
+        loadMessages();
+      }
+    });
+
+    // Method to hit the on scroll pagination
+    $("#chat-container").on("scroll", function () {
+      if (!threadId) return;
+      const container = $(this);
+      if (container.scrollTop() === 0 && !allMessagesLoaded) {
+        const prevScrollHeight = container[0].scrollHeight;
+        currentPage++;
+        loadMessages(() => {
+          container.scrollTop(container[0].scrollHeight - prevScrollHeight);
+        });
+      }
+    });
+    function loadMessages() {
+      const chatContainer = document.getElementById("chat-container");
+      if (!chatContainer) return;
+
+      let isFirstLoad = currentPage === 1;
+
+      $.ajax({
+        url: `/admin/get_chat_messages/${threadId}/${patientId}?page=${currentPage}`,
+        method: "GET",
+        success: function (data) {
+          let messages = data.messages;
+          let patientObj = data.patient_obj;
+          let fullName = patientObj.full_name
+            ? patientObj.full_name.charAt(0).toUpperCase() +
+              patientObj.full_name.slice(1).toLowerCase()
+            : "Unknown";
+          $("#user-name").text(fullName);
+          if (patientObj.profile_picture_url) {
+            $("#patient-chat")
+              .find("img")
+              .attr("src", patientObj.profile_picture_url);
+          }
+
+          if (messages.length === 0) {
+            allMessagesLoaded = true;
+            return;
+          }
+
+          let firstOldMessage = chatContainer.firstElementChild;
+
+          messages.forEach(function (message) {
+            if (message.message) {
+              displayMessage(
+                message.message,
+                message.type,
+                message.timestamp,
+                true
+              );
+            } else if (message.file) {
+              const fileExtension = message.file.split(".").pop().toLowerCase();
+              if (fileExtension === "pdf") {
+                let file_name = message.file.split("/").pop();
+                displayFile(file_name, message.file, message.type, true, message.timestamp);
+              } else {
+                setImage(message.file, message.type, true, message.timestamp);
+              }
+            }
+          });
+
+          if (isFirstLoad) {
+            setTimeout(function () {
+              const chatContainer = document.getElementById("chat-container");
+              if (chatContainer) {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+              }
+              isFirstLoad = false;
+            }, 200);
+          } else if (firstOldMessage) {
+            setTimeout(function () {
+              const chatContainer = document.getElementById("chat-container");
+              if (chatContainer) {
+                firstOldMessage.scrollIntoView();
+              }
+              isFirstLoad = false;
+            }, 200);
+          }
+          if (!fromQueryParams) {
+            $(".chat-input-box").addClass("d-none");
+            $("#leaveChat").addClass("d-none");
+          } 
+          else {
+            const messageInput = $(`[data-patient-id='${patientId}'][data-thread-id='${threadId}']`).closest('.chat-input-box');
+            if (messageInput){
+              messageInput.removeClass("d-none");
+
+            }
+            else{
+              $('.chat-input-box').addClass("d-none");
+
+            }
+            // $(".chat-input-box").removeClass("d-none");
+            $("#leaveChat").removeClass("d-none");
+          }
+        },
+        error: function (error) {
+          console.error("Error fetching chat messages:", error);
+        },
+      });
+    }
+
+    
+
+       
+    function loadMorePatients() {
+      if (isLoading || allDataLoaded) return;
+      isLoading = true;
+      let imgSrc = null
+      $.ajax({
+        url: '/admin/support', 
+        method: 'GET',
+        data: {
+          offset: offset,
+          limit: limit
+        },
+        success: function(data) {
+                if (data.patients && data.patients.length > 0) {
+                    $('.no-chat-message').remove();
+
+                    data.patients.forEach(function(patient) {
+                        if(patient.profile_picture_url){
+                          imgSrc = patient.profile_picture_url
+                        }
+                        else{
+                          imgSrc = "/static/super_admin/images/ic_empty_profile_new.jpg"
+
+                        }
+                        let patientElement = `<button class="chat-list-user" id="${patient.user_id}" data-thread-id="${patient.thread_id}">
+
+                                                <img src="${imgSrc}" />
+                                                <div class="patient-info">
+                                                    <div class="d-flex align-items-center patient-name-date justify-content-between flex-wrap">
+                                                        <h5>${patient.name}</h5>
+                                                        <span>${patient.thread_date_time}</span>
+                                                    </div>
+                                                    <small class="text-secondary" style="align-self: baseline; align-items: start;">Agent: ${patient.member}</small>
+                                                </div>
+                                              </button>`;
+                        $('.patients-list').append(patientElement);
+                    });
+
+                    offset += limit;
+                } 
+                else {
+                    allDataLoaded = true;
+                    if ($('.no-chat-message').length === 0 && $('.chat-list-user').length === 0) {
+                      $('.patients-list').append('<div class="no-chat-message d-flex justify-content-center align-items-center" style="height: 100%;">No Data Found.</div>');
+                    }
+                }
+
+                isLoading = false;
+            },
+            error: function() {
+                isLoading = false;
+                alert('Error loading data');
+            }
+      });
+    }
+
+    loadMorePatients()
+
+
+    $('.patients-list').scroll(function() {
+      const scrollHeight = $(this)[0].scrollHeight;
+      const scrollPosition = $(this).scrollTop() + $(this).height();
+
+      if (scrollHeight - scrollPosition <= 10) {
+        loadMorePatients();
+      }
+    });
+
+    $(document).on("click", "#leaveChat", function () {
+      $("#confirmModal").modal("show");
+    });
+
+    $(document).on("click", "#chatListAccordin", function(){
+      if ($(".patients-list").hasClass('d-none')){
+        $(".patients-list").removeClass('d-none')
+        $(this).find('.fa-chevron-down').addClass('show')
+
+      }
+      else
+      {
+        $(".patients-list").addClass('d-none')
+        $(this).find('.fa-chevron-down').removeClass('show')
+
+
+      }
+    })
+
+    
+
+    function getQueryParam(name) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name);
+    }
+
+    function selectPatientFromQuery() {
+      const patientIdFromQuery = getQueryParam("patientId");
+      const button = $(".chat-list-user");
+
+      if (patientIdFromQuery) {
+        if (button.length > 0) {
+          fromQueryParams = true;
+          button.first().trigger("click");
+        }
+        $("#leaveChat").removeClass("d-none");
+      }
+      else{
+        $(document).find('.patients-list .chat-list-user').first().trigger('click');
+
+      }
+    }
+
+    setTimeout(function () {
+      selectPatientFromQuery();
+    }, 500);
+    
+
+
+
+  });
+</script>
+
+{% endblock %}

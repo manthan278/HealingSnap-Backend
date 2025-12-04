@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Login Notification<</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <style>
+        @font-face {
+            font-family: 'Gotham';
+            src: url('fonts/Gotham-Medium.eot');
+            src: url('fonts/Gotham-Medium.eot?#iefix') format('embedded-opentype'),
+                url('fonts/Gotham-Medium.woff2') format('woff2'),
+                url('fonts/Gotham-Medium.woff') format('woff'),
+                url('fonts/Gotham-Medium.ttf') format('truetype'),
+                url('fonts/Gotham-Medium.svg#Gotham-Medium') format('svg');
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Gotham Book';
+            src: url('fonts/Gotham-Book.eot');
+            src: url('fonts/Gotham-Book.eot?#iefix') format('embedded-opentype'),
+                url('fonts/Gotham-Book.woff2') format('woff2'),
+                url('fonts/Gotham-Book.woff') format('woff'),
+                url('fonts/Gotham-Book.ttf') format('truetype'),
+                url('fonts/Gotham-Book.svg#Gotham-Book') format('svg');
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        .link {
+            text-decoration: none !important;
+            border-radius: 6px !important;
+        }
+        .button-link {
+            display: inline-block;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            background-color: #206bc4;
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 1px solid #206bc4;
+            mso-padding-alt: 0;
+            margin: 23px;
+        }
+        .padding-0 {
+            padding: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0;">
+    {% autoescape off %}
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; margin: 20px auto; max-width: 600px;">
+        <tr>
+            <td style="background-color: #6F42C1; padding: 40px 20px; text-align: center;">
+                <h1 style="color: #ffffff; font-size: 24px; margin: 0;">New Login Notification</h1>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 20px; text-align: left;">
+                <p style="font-size: 16px; color: #333333; margin: 10px 0;">Hello,</p>
+                <p style="font-size: 16px; color: #333333; margin: 10px 0;">A login attempt was detected with the following details:</p>
+                <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+                    <tr>
+                        <td style="font-weight: bold; color: #333333; padding: 5px 0; font-size: 16px;">IP Address:</td>
+                        <td style="padding: 5px 0; font-size: 16px; color: #555555;">{{ ip_address }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; color: #333333; padding: 5px 0; font-size: 16px;">Device Information:</td>
+                        <td style="padding: 5px 0; font-size: 16px; color: #555555;">{{ device_info }}</td>
+                    </tr>
+                </table>
+                <p style="font-size: 16px; color: #333333; margin: 10px 0; margin-top: 20px;">
+                    If this was you, you can ignore this email. If you did not initiate this login, please secure your account immediately.
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f8f8f8; padding: 20px; text-align: center;">
+                <p style="font-size: 14px; color: #666666; margin: 0;">Healing Snap App Team</p>
+            </td>
+        </tr>
+    </table>
+    {% endautoescape %}
+</body>
+</html>

@@ -1,0 +1,92 @@
+{% extends "common/base.html" %}
+{% block title %}Appointment Detail {% endblock%}
+{% block content %}
+
+<div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-2 text-gray-800">Appointment Detail</h1>
+
+                    <!-- DataTales Example -->
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                           <form class="user" method="POST" enctype="multipart/form-data" id="profileForm">
+                            {% if appointment %}
+
+                                        <div class="form-group row">
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label>Doctor Name</label>
+                                                <input type="text" class="form-control" value="{{ appointment.doctor.user.full_name|capitalize }}" readonly>
+                                             </div>
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label>Patient Name</label>
+                                                <input type="text" class="form-control" value="{{ appointment.patient.user.full_name|capitalize }}" readonly>
+                                             </div>
+
+                                             <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label>Appointment Date</label>
+                                                <input type="text" class="form-control" value="{{ appointment_start_datetime.strftime('%d-%m-%Y') }}" readonly>
+                                             </div>
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label>From Time</label>
+                                                <input type="text" class="form-control" value="{{ appointment.from_time }}" readonly>
+                                            </div>
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label>To Time</label>
+                                                <input type="text" class="form-control" value="{{ appointment.to_time }}" readonly>
+                                            </div>
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label>Duration</label>
+                                                <input type="text" class="form-control" value="{{ appointment.duration }}" readonly>
+                                            </div>
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label class="w-100">Appointment Status</label>
+                                                {% if appointment.status == "pending" %}
+                                                    <span class="badge badge-warning p-1">{{appointment.status|title}}</span>
+                                                {% elif appointment.status == "confirmed" %}
+                                                    <span class="badge badge-primary p-1">{{appointment.status|title}}</span>
+                                                {% elif appointment.status == "refunded" %}
+                                                    <span class="badge badge-danger p-1">{{appointment.status|title}}</span>
+                                                {% elif appointment.status == "completed" %}
+                                                    <span class="badge badge-success p-1">{{appointment.status|title}}</span>
+                                                {% elif appointment.status == "ongoing" %}
+                                                    <span class="badge badge-info p-1">{{appointment.status|title}}</span>
+                                                {% else %}
+                                                    <span class="badge badge-light p-1">{{appointment.status|title}}</span>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-md-3 mb-3 mt-3 mb-sm-0">
+                                                <label class="w-100">Payment Status</label>
+                                                {% if appointment.payment_status == "pending" %}
+                                                    <span class="badge badge-warning p-1">{{appointment.payment_status|title}}</span>
+                                                {% elif appointment.payment_status == "completed" %}
+                                                    <span class="badge badge-success p-1">{{appointment.payment_status|title}}</span>
+                                                {% elif appointment.payment_status == "failed" %}
+                                                    <span class="badge badge-danger p-1">{{appointment.payment_status|title}}</span>
+                                                {% elif appointment.payment_status == "cancelled" %}
+                                                    <span class="badge badge-dark p-1">{{appointment.payment_status|title}}</span>
+                                                {% elif appointment.payment_status == "expired" %}
+                                                    <span class="badge badge-secondary p-1">{{appointment.payment_status|title}}</span>
+                                                {% elif appointment.payment_status == "refunded" %}
+                                                    <span class="badge badge-danger p-1">{{appointment.payment_status|title}}</span>
+                                                {% else %}
+                                                    <span class="badge badge-light p-1">{{appointment.payment_status|title}}</span>
+                                                {% endif %}
+                                            </div>
+                                       </div>
+                               {% endif %}
+                           </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <div id="pageOverlay" class="d-none overlay"></div>
+{% endblock %}

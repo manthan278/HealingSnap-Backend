@@ -1,0 +1,881 @@
+{% extends "common/base.html" %}
+{% block title %} Update Doctor Profile {% endblock%}
+{% block custom_css %}
+<link href="{{ url_for('static', path='super_admin/css/select2.css') }}" rel="stylesheet"/>
+<style>
+    .experience-container {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-top: 3px;
+    }
+
+    .experience-line {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #ddd;
+        transform: translateY(-50%);
+        z-index: 0;
+    }
+
+    .experience-item {
+        position: relative;
+        text-align: center;
+        flex: 1;
+    }
+
+    .experience-point {
+        width: 18px;
+        height: 18px;
+        background: #ccc;
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+        z-index: 1;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        top:17px;
+    }
+
+    .experience-point.active {
+        background: #007bff;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+    }
+
+    .experience-label {
+        margin-top: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        display: block;
+    }
+.btn.focus, .btn:focus {
+outline: 0;
+box-shadow: UNSET;
+}
+.select2-container--default .select2-selection--multiple {
+border-radius: 30px;
+padding: 0.5rem 1rem;
+font-size: .9rem;
+height: auto;
+border-color:#d1d3e2;
+}
+
+
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="container-fluid">
+
+                <div class="d-flex align-items-center justify-content-between">
+                    <h1 class="h3 mb-2 text-gray-800">Doctor Profile</h1>
+                    <div class=" mb-3 mb-sm-0">
+
+                        {% if doctor.doctor_profile.is_verified == None %}
+                        <span class="badge badge-warning p-2 button_text_size">Pending</span>
+                        {% elif doctor.doctor_profile.is_verified == False  %}
+                        <span class="badge badge-warning p-2 button_text_size">Rejected</span>
+                        {% elif doctor.doctor_profile.user.is_active == True %}
+                        <span class="badge badge-success p-2 button_text_size">Active</span>
+                        {% elif doctor.doctor_profile.user.is_active == False %}
+                        <span class="badge badge-danger p-2 button_text_size">Inactive</span>
+                        {% endif %}
+
+                    </div>
+                </div>
+                <div class="card shadow mb-4">
+
+                    {% if error_message %}
+                    <div id="error-message" class="alert alert-danger m-4">
+                        {{ error_message }}
+                    </div>
+                    {% endif %}
+                    {% if success_message %}
+                    <div id="success-message" class="alert alert-success m-4">
+                        {{success_message}}
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <form class="user" method="POST" action="{{ url_for('update_doctor_profile') }}"
+                              enctype="multipart/form-data" id="doctor_profileForm">
+                            <!-- Profile Photo (File Field) -->
+                            <input type="hidden" name="user_id" value="{{ doctor.id }}">
+
+                            <div class="form-group row">
+                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                    <label for="full_name">Full Name*</label>
+                                    <input type="text" class="form-control form-control-user" id="full_name"
+                                           name="full_name" maxlength="35" placeholder="Please enter your full name"
+                                           value="{{ doctor.full_name}}">
+                                    <span class="text-danger validation-error" id="error_full_name"></span>
+
+                                </div>
+                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                    <label for="mobile_number">Mobile Number</label>
+                                    <input type="text" class="form-control form-control-user" id="mobile_number"
+                                           name="mobile_number" maxlength="20"
+                                           placeholder="Please enter the mobile number"
+                                           value="{% if doctor.mobile_number %}{{doctor.country_code}} {{doctor.mobile_number}}{% endif %}"
+                                           readonly>
+
+                                </div>
+                            </div>
+                            <!-- Email Address -->
+                            <div class="form-group row">
+                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                    <label for="email">Email*</label>
+                                    <input type="text" class="form-control form-control-user" id="email" name="email"
+                                           maxlength="35" placeholder="Please enter your email address"
+                                           value="{% if doctor.email %}{{ doctor.email }} {% endif %}">
+                                    <span class="text-danger validation-error" id="error_email"></span>
+
+                                </div>
+                                <div class="col-sm-6 mb-3 mb-sm-0 d-none">
+                                    <label for="experience">Experience*</label>
+                                    <input type="text" class="form-control form-control-user" id="experience"
+                                           name="experience" maxlength="10" placeholder="Please enter your experience"
+                                           value="{% if doctor.doctor_profile.experience %}{{ doctor.doctor_profile.experience }} {% endif %}">
+                                    <span class="text-danger validation-error" id="error_experience"></span>
+                                </div>
+
+                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                    <label for="consultation_fee">Consultation Fees</label><i
+                                        class="fas fa-rupee-sign ml-2 rupee_icon"></i>
+
+                                    <input type="number" class="form-control form-control-user" id="consultation_fee"
+                                           maxlength="15" name="consultation_fee"
+                                           placeholder="Please enter your consultation fees"
+                                           value="{% if doctor.doctor_profile.consultation_fee %}{{ doctor.doctor_profile.consultation_fee }}{% endif %}"
+                                           readonly>
+                                </div>
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="about">About</label>
+                                    <input type="text" class="form-control form-control-user" id="about" maxlength="400"
+                                           name="about" placeholder="Please enter your about self"
+                                           value="{% if doctor.doctor_profile.about %}{{ doctor.doctor_profile.about }} {% endif %}">
+                                </div>
+                                <div class="col-sm-6 mb-3 mt-3 mb-sm-0">
+                                    <label for="experience-input" class="mb-0">Experience*</label>
+
+                                    <div class="experience-container mb-4">
+                                        <div class="experience-line"></div>
+
+                                        <div class="text-center">
+                                            <div class="experience-point {% if doctor.doctor_profile.experience.strip() == '1-3' %}active{% endif%}"
+                                                 data-value="1-3"></div>
+                                            <div class="experience-label">1-3</div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <div class="experience-point {% if doctor.doctor_profile.experience.strip() == '4-6' %}active{% endif%}"
+                                                 data-value="4-6"></div>
+                                            <div class="experience-label">4-6</div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <div class="experience-point {% if doctor.doctor_profile.experience.strip() == '7-10' %}active{% endif%}"
+                                                 data-value="7-10"></div>
+                                            <div class="experience-label">7-10</div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <div class="experience-point {% if doctor.doctor_profile.experience.strip() == '11-15' %}active{% endif%}"
+                                                 data-value="11-15"></div>
+                                            <div class="experience-label">11-15</div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <div class="experience-point {% if doctor.doctor_profile.experience.strip() == '16-20' %}active{% endif%}"
+                                                 data-value="16-20"></div>
+                                            <div class="experience-label">16-20</div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <div class="experience-point {% if doctor.doctor_profile.experience.strip() == '20+' %}active{% endif%}"
+                                                 data-value="20+"></div>
+                                            <div class="experience-label">20+</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3 mb-sm-0">
+                                    <label for="qualifications">Qualifications*</label><br>
+                                    <select name="qualifications" id="qualifications" class="form-control select2"
+                                            multiple="multiple">
+                                        <option value="" disabled>Please select the qualifications</option>
+                                        {% set selected_qualification = doctor.doctor_profile.qualifications.split(',')
+                                        if doctor.doctor_profile.qualifications else [] %}
+
+                                        {% for qualification in qualifications_data %}
+                                        <option value="{{ qualification.degree }}"
+                                                {% if qualification.degree in selected_qualification %}selected{% endif
+                                                %}>
+                                            {{ qualification.degree }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                    <span class="text-danger validation-error" id="error_qualifications"></span>
+                                </div>
+                            </div>
+                            <!-- Languages -->
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3 mb-sm-0">
+                                    <label for="specialization">Specialization*</label><br>
+                                    <select name="specialization" id="specialization" class="form-control select2"
+                                            multiple="multiple">
+                                        <option value="" disabled>Please select the specialization</option>
+                                        {% set selected_specialty = doctor.doctor_profile.specialization.split(',') if
+                                        doctor.doctor_profile.specialization else [] %}
+
+                                        {% for specialty in specialty_data %}
+                                        <option value="{{ specialty.name }}"
+                                                {% if specialty.name in selected_specialty %}selected{% endif %}>
+                                            {{ specialty.name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                    <span class="text-danger validation-error" id="error_specialization"></span>
+
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3 mb-sm-0">
+                                    <label for="language_search">Languages*</label><br>
+                                    <select name="languages_spoken" id="language_search" class="form-control select2"
+                                            multiple="multiple">
+                                        <option value="" disabled>Please select the languages</option>
+                                        {% set selected_languages = doctor.doctor_profile.languages_spoken.split(',') if
+                                        doctor.doctor_profile.languages_spoken else [] %}
+
+                                        {% for language in languages %}
+                                        <option value="{{ language.name }}"
+                                                {% if language.name in selected_languages %}selected{% endif %}>
+                                            {{ language.name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                    <span class="text-danger validation-error" id="error_languages"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <hr>
+                                <label for="profile_picture">Profile Photo</label>
+                                <input type="file" class="form-control-user" id="profile_picture" name="profile_picture"
+                                       accept="image/*" onchange="validateProfileDoctorPicture(this)">
+                                <br> <span class="text-danger validation-error" id="error_profile_picture"></span>
+                                <div class="row">
+                                    {% if doctor.doctor_profile.profile_picture %}
+
+                                    <div class="picture-action-wraper common_action_wraper files-wrapper">
+                                        
+                                        <img id="imagePreview" src="/{{doctor.doctor_profile.profile_picture}}"
+                                             alt="Image Preview"
+                                             style="display: block; width: 100px; height: 100px; object-fit: contain;">
+
+                                    </div>
+                                    {% endif %}
+
+                                    <div id="newImageContainer" class="col-1 mb-3" style="display: none;">
+                                        <a href="#" class="btn text-danger btn-sm"
+                                           onclick="removeNewprofileImage(event)">
+                                            <i class="fa fa-times-circle"></i>
+                                        </a>
+                                        <img id="newImagePreview" src="" alt="New Profile Picture"
+                                             style="display: block; width: 100px; height: 100px; object-fit: contain;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <hr>
+                                <label for="video">Video*</label>
+                                <input type="file" class="form-control-user" id="video" name="video" accept="video/*"
+                                       onchange="validateVideo(this)">
+                                <br> <span class="text-danger validation-error" id="error_upload_video"></span>
+                                <div class="row">
+                                    {% if doctor.doctor_profile.video_path %}
+                                    <div class="video-action-wraper common_action_wraper files-wrapper">
+                                        
+                                        <video width="315" height="200" id="videoPlayer" class="d-block"
+                                               controls="controls">
+                                            <source src="/{{doctor.doctor_profile.video_path}}" type="video/mp4">
+                                            <source src="/{{doctor.doctor_profile.video_path}}" type="video/mpeg">
+                                            <source src="/{{doctor.doctor_profile.video_path}}" type="video/avi">
+                                            <source src="/{{doctor.doctor_profile.video_path}}" type="video/mov">
+                                            <source src="/{{doctor.doctor_profile.video_path}}" type="video/webm">
+                                        </video>
+                                    </div>
+                                    {% endif %}
+                                    <div id="newVideoContainer" class="video-preview" style="display: none;">
+                                        <a href="#" class="btn text-danger btn-sm" onclick="removeNewvideo(event)">
+                                            <i class="fa fa-times-circle"></i>
+                                        </a>
+                                        <video width="400" height="200" id="newVideoPreview" class="d-block"
+                                               controls="controls"></video>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <hr>
+
+                                <div id="newcertificationContainer" class="row">
+
+                                </div>
+
+                                <label for="certifications">Certifications*</label>
+                                <input type="file" class="form-control-user" id="certifications" name="certifications"
+                                       multiple accept=".pdf, .jpg, .png, .jpeg"
+                                       onchange="validateCertifications(this)">
+                                <br><span class="text-danger validation-error" id="error_upload_certifications"></span>
+
+                                {% if certifications %}
+                                <div class="row">
+                                    {% for certi_val in certifications %}
+
+                                    <div class="col-1 mb-3 certification-action-wraper common_action_wraper files-wrapper">
+                                        
+                                        {% if certi_val.endswith('.pdf') %}
+                                        <a href="{{ certi_val }}" target="_blank" title="View PDF">
+                                            <i class="fas fa-file-pdf fa-3x text-danger"></i>
+                                        </a>
+                                        {% else %}
+                                        <a href="{{ certi_val }}" target="_blank" rel="noopener noreferrer">
+
+                                        <img src="{{ certi_val }}" alt="Image Preview"
+                                            style="display: block; width: 100px; height: 100px; object-fit: contain; border:1px solid #f1f2f5">
+                                        </a>    
+                                        {% endif %}
+                                        
+                                    </div>
+
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <hr>
+                                <div id="newqualificationContainer" class="row">
+
+                                </div>
+                                <label for="proof_of_qualifications">Qualifications Proof*</label>
+                                <input type="file" class="form-control-user" id="proof_of_qualifications"
+                                       name="proof_of_qualifications" multiple accept=".pdf, .jpg, .png, .jpeg"
+                                       onchange="validateQualifications(this)">
+                                <br><span class="text-danger validation-error"
+                                          id="error_upload_proof_of_qualifications"></span>
+                                {% if qualifications %}
+                                <div class="row">
+                                    {% for quali_val in qualifications %}
+                                    <div class="col-1 mb-3 qualification-action-wraper qualification-action-db common_action_wraper files-wrapper">
+                                        
+                                        {% if quali_val.endswith('.pdf') %}
+                                        <a href="{{ quali_val }}" target="_blank" title="View PDF">
+                                            <i class="fas fa-file-pdf fa-3x text-danger"></i>
+                                        </a>
+                                        {% else %}
+                                        <a href="{{ quali_val }}" target="_blank" rel="noopener noreferrer">
+                                        <img src="{{ quali_val }}" alt="Image Preview"
+                                            style="display: block; width: 100px; height: 100px; object-fit: contain; border:1px solid #f1f2f5">
+                                        </a>    
+                                        {% endif %}
+                                        
+
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {% if doctor.availabilities %}
+                            <hr>
+
+                            <p>Availabilities</p>
+                            {% for day, availabilities in week_days.items() %}
+                            {% if availabilities %}
+                            <h5 class="mt-4 mb-2 text-gray-800">{{ day|capitalize }}</h5>
+                            <div id="availabilities-container">
+                                {% for availability in availabilities %}
+                                <div class="form-group row mt-4">
+                                    <div class="col-sm-2 mb-3 mb-sm-0 d-flex justify-content-center align-items-center">
+                                        <p class="text-dark ">Session {{ loop.index }}</p>
+                                    </div>
+                                    <div class="col-sm-3 mb-3 mb-sm-0">
+                                        <label>From Time</label>
+                                        <input type="text" class="form-control" value="{{ availability.from_time }}"
+                                               readonly>
+                                    </div>
+                                    <div class="col-sm-3 mb-3 mb-sm-0">
+                                        <label>To Time</label>
+                                        <input type="text" class="form-control" value="{{ availability.to_time }}"
+                                               readonly>
+                                    </div>
+                                    <div class="col-sm-3 mb-3 mb-sm-0">
+                                        <label>Duration</label>
+                                        <input type="text" class="form-control" value="{{ availability.duration }}"
+                                               readonly>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                            {% if doctor.doctor_profile.bank_account.customer_name %}
+                            <hr>
+                            <p>Bank Details</p>
+                            <div class="row mb-3">
+                                <div class="col-sm-3 mb-3 mt-3 mb-sm-0">
+                                    <label>Customer Name</label>
+                                    <input type="text" class="form-control"
+                                           value="{{doctor.doctor_profile.bank_account.customer_name}}" readonly>
+                                </div>
+                                {% if doctor.doctor_profile.bank_account.account_number %}
+                                <div class="col-sm-3 mb-3 mt-3 mb-sm-0">
+                                    <label>Account Number</label>
+                                    <input type="text" class="form-control"
+                                           value="{{doctor.doctor_profile.bank_account.account_number}}" readonly>
+                                </div>
+                                {% endif %}
+                                {% if doctor.doctor_profile.bank_account.bank_name %}
+                                <div class="col-sm-3 mb-3 mt-3 mb-sm-0">
+                                    <label>Bank Name</label>
+                                    <input type="text" class="form-control"
+                                           value="{{doctor.doctor_profile.bank_account.bank_name}}" readonly>
+                                </div>
+                                {% endif %}
+                                {% if doctor.doctor_profile.bank_account.branch_name %}
+                                <div class="col-sm-3 mb-3 mt-3 mb-sm-0">
+                                    <label>Branch Name</label>
+                                    <input type="text" class="form-control"
+                                           value="{{doctor.doctor_profile.bank_account.branch_name}}" readonly>
+                                </div>
+                                {% endif %}
+                                {% if doctor.doctor_profile.bank_account.ifsc_code %}
+                                <div class="col-sm-3 mb-3 mb-sm-0 mt-3">
+                                    <label>IFSC Code</label>
+                                    <input type="text" class="form-control"
+                                           value="{{doctor.doctor_profile.bank_account.ifsc_code}}" readonly>
+                                </div>
+                                {% endif %}
+                                {% if cheque_url %}
+                                <div class="col-sm-3 mb-3 mb-sm-0 mt-3">
+                                    <label>Cheque</label>
+                                    <a href="{{cheque_url}}" target="_blank" rel="noopener noreferrer">
+                                    <img src="{{cheque_url}}" alt="Cancelled Cheque"
+                                             style="display: block; width: 100px; height: 100px; object-fit: contain; border:1px solid #f1f2f5">
+                                    </a>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                            <!-- Submit Button -->
+                            <div class="form-group justify-content-end row">
+                                <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+                                    <div class="mr-2" role="group" aria-label="First group">
+                                        <button type="submit" class="btn btn-primary" id="doctor_profile_update">Update
+                                            Profile
+                                        </button>
+                                        {% if doctor.doctor_profile.is_verified == None %}
+                                        <button type="button" class="btn btn-success performDoctorAction"
+                                                data-toggle="modal"
+                                                data-target="#DoctorConfirmModal"
+                                                data-title="Are you sure you want to approve this profile?"
+                                                data-heading="Approve Profile"
+                                                data-profile-id="{{doctor.doctor_profile.id}}"
+                                                data-btn-text = "Approve"
+                                                data-action="approve">
+                                                Approve profile
+                                        </button>
+                                        <button type="button" class="btn btn-danger performDoctorAction"
+                                                data-toggle="modal"
+                                                data-target="#DoctorConfirmModal"
+                                                data-title="Are you sure you want to reject this profile?"
+                                                data-heading="Reject Profile"
+                                                data-action="disapprove"
+                                                data-btn-text = "Reject"
+                                                data-profile-id="{{doctor.doctor_profile.id}}">
+                                                Reject profile
+                                        </button>
+                                        {% elif doctor.doctor_profile.is_verified == False %}
+                                        <button type="button" class="btn btn-success performDoctorAction"
+                                                data-toggle="modal"
+                                                data-target="#DoctorConfirmModal"
+                                                data-title="Are you sure you want to approve this profile?"
+                                                data-heading="Approve Profile"
+                                                data-profile-id="{{doctor.doctor_profile.id}}"
+                                                data-btn-text = "Approve"
+                                                data-action="approve">
+                                                Approve profile
+                                        </button>
+                                        {% endif %}
+                                        {% if doctor.doctor_profile.is_verified == True and
+                                        doctor.doctor_profile.user.is_active == True %}
+                                        <button type="button" class="btn btn-danger performDoctorAction"
+                                                data-toggle="modal"
+                                                data-target="#DoctorConfirmModal"
+                                                data-title="Are you sure you want to deactivate this profile?"
+                                                data-heading="Deactivate Profile"
+                                                data-profile-id="{{doctor.doctor_profile.id}}"
+                                                data-btn-text = "Deactivate"
+                                                data-action="inactive">
+                                            Deactivate profile
+                                        </button>
+                                        {% elif doctor.doctor_profile.is_verified == True and doctor.doctor_profile.user.is_active == False %}
+                                        <button type="button" class="btn btn-success performDoctorAction"
+                                                data-toggle="modal"
+                                                data-target="#DoctorConfirmModal"
+                                                data-title="Are you sure you want to activate this profile?"
+                                                data-heading="Activate Profile"
+                                                data-profile-id="{{doctor.doctor_profile.id}}"
+                                                data-btn-text = "Activate"
+                                                data-action="active">
+                                            Activate profile
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+
+<div class="modal fade" id="DoctorConfirmModal" tabindex="-1" role="dialog" aria-labelledby="doctor_confirm_modal"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="doctor_confirm_modal">Confirm Action</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <form class="doctorProfileActionForm">
+                    <input type="hidden" name="action_type" value="">
+                    <input type="hidden" name="profile_id" value="">
+                </form>
+                <h6></h6>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" id="confirmAction" style="min-width: 92px;">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="DoctorFile" tabindex="-1" role="dialog" aria-labelledby="file_confirm_modal"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="file_confirm_modal">Confirm Action</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body-content-file">
+                <form id="doctorProfileActionForm">
+                    <input type="hidden" name="action_type" value="">
+                    <input type="hidden" name="action_value" value="">
+                </form>
+                Are you sure you want to delete this file?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" id="fileconfirmAction" style="min-width: 90px;">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="pageOverlay" class="d-none overlay"></div>
+{% endblock %}
+
+{% block custom_js %}
+
+<script>
+
+
+
+
+    $(document).ready(function () {
+        
+
+
+        $('#language_search').select2({
+            placeholder: "Please select languages...",
+            allowClear: true,
+            width: '100%',
+        });
+        $('#qualifications').select2({
+            placeholder: "Please select qualifications...",
+            allowClear: true,
+            width: '100%',
+        });
+        $('#specialization').select2({
+            placeholder: "Please select specializations...",
+            allowClear: true,
+            width: '100%',
+        });
+
+        $('#language_search').on('select2:clear', function (e) {
+    $(this).trigger('change.select2'); // Force re-render
+});
+
+        
+<!-- form submit -->
+        $('#doctor_profileForm').off('submit').on('submit', function (e) {
+
+            let isValid = true;
+            let firstInvalidField = null;
+            $('.validation-error').text('');
+
+            // Validate Full Name
+            if (!$('#full_name').val()) {
+                $('#error_full_name').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#full_name');
+                isValid = false;
+            }
+
+            // Validate Email
+            const email = $('#email').val();
+            if (!email) {
+                $('#error_email').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#email');
+                isValid = false;
+            } else if (!/\S+@\S+\.\S+/.test(email)) {
+                $('#error_email').text('Please enter a valid email.');
+                if (!firstInvalidField) firstInvalidField = $('#email');
+                isValid = false;
+            }
+            // Validate specialization Name
+            if (!$('#specialization').val() === null || $('#specialization').val().length === 0) {
+                $('#error_specialization').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#specialization');
+                isValid = false;
+            }
+
+            // Validate qualifications
+            if ($("#qualifications").val() === null || $("#qualifications").val().length === 0) {
+                $('#error_qualifications').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#qualifications');
+                isValid = false;
+            }
+
+            // Validate error_languages
+            if (!$('#language_search').val() === null || $('#language_search').val().length === 0) {
+                $('#error_languages').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#language_search');
+                isValid = false;
+            }
+           <!-- certifications-->
+           if (!$('#certifications').val() && !$(".certification-action-wraper").length) {
+                $('#error_upload_certifications').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#certifications');
+                isValid = false;
+            } else {
+                // If certifications are available, remove the error message if any
+                $('#error_upload_certifications').text('');
+            }
+
+            // Validate video - only if no video exists in the UI
+            if (!$('#video').val() && !$(".video-action-wraper").length) {
+                $('#error_upload_video').text('This field is required.');
+                if (!firstInvalidField) firstInvalidField = $('#video');
+                isValid = false;
+            } else {
+                // If video is available, remove the error message if any
+                $('#error_upload_video').text('');
+            }
+
+            // Prevent form submission if validation fails
+           if (!isValid) {
+                e.preventDefault();
+                // Scroll to the first invalid field
+                $('html, body').animate({
+                    scrollTop: firstInvalidField.offset().top - 20 // Adjust offset as needed
+                }, 500);
+
+                // Focus on the first invalid field
+                firstInvalidField.focus();
+            }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function() {
+        // Bind click event for all delete file links
+        $(".delete_file").on('click', function() {
+            var actionType = $(this).data('action'); // Get the action (e.g., 'profile_picture', 'video', 'certifications', 'qualifications')
+            var profileId = $(this).data('profile-id'); // Get the profile ID
+            var filePath = $(this).data('path'); // Get the file path
+            var parentElement = $(this).closest('.common_action_wraper');
+
+            $('#fileconfirmAction').off("click").on('click', function() {
+                // Call your AJAX function to delete the file
+                // Create form data
+                var FileFormData = new FormData();
+                FileFormData.append('action', actionType);
+                FileFormData.append('profile_id', profileId);
+                FileFormData.append('file_path', filePath);
+                tag = '<div class="spinner-border text-light"></div>';
+                    $(".spinner-border").remove();
+                    $("#fileconfirmAction").append(tag);
+                    $('#pageOverlay').removeClass('d-none');
+                $.ajax({
+                    url: '/admin/delete-file', // The URL for file deletion
+                    type: 'POST',
+                    data: FileFormData,
+                    contentType: false,
+                    processData: false,
+                    success: function(response) {
+                        if(actionType == "profile_picture"){
+                            $('#profile_picture').val(''); // Clear the file input
+                            $('#newImagePreview').attr('src', ''); // Remove the new image
+                            $('#newImageContainer').hide();
+                        }
+                        if (actionType == "video"){
+                            $('#newVideoPreview').attr('src', '');
+                            $('#newVideoPreview')[0].load();
+                            $('#video').val('');
+                            $(this).hide();
+                            $('#newVideoContainer').hide();
+                        }
+
+                        $("#fileconfirmAction .spinner-border").remove();
+                        $(".spinner-border").remove();
+                        $('#pageOverlay').addClass('d-none');
+                        // Handle the success response (e.g., remove the file from the UI)
+                        if (response.success) {
+                            // Remove the specific file entry from the UI
+                                parentElement.remove();
+                            // Show success message
+                        }
+                        if (actionType == "qualifications" && $(".qualification-action-db").length == 1){
+                            window.location.reload();
+                        }
+                        $('.btn[data-dismiss="modal"]').click();
+
+                    },
+                   error: function (xhr, status, error) {
+                        $('.btn[data-dismiss="modal"]').click();
+                    }
+                });
+                // Close the modal
+                $('.btn[data-dismiss="modal"]').click();
+            });
+        });
+    });
+</script>
+
+<script>
+
+    $(document).ready(function () {
+        var actionType = "";
+
+        $(".performDoctorAction").on('click', function () {
+            actionType = $(this).data('action');
+            actionValue = $(this).data('action');
+            profileId = $(this).data('profile-id');
+            title = $(this).data('title');
+            heading = $(this).data('heading');
+            button_text = $(this).data('btn-text');
+            $('#doctor_confirm_modal').text(heading);
+            $('#modal-body-content').find('h6').html(title);
+            $('#confirmAction').html(button_text)
+            $('.doctorProfileActionForm').find('input[name="action_type"]').val(actionType);
+            $('.doctorProfileActionForm').find('input[name="profile_id"]').val(profileId);
+        })
+
+        // When the confirm button in the modal is clicked
+        $('#confirmAction').on('click', function () {
+            var formData = new FormData(document.getElementsByClassName('doctorProfileActionForm')[0])
+            // Perform AJAX request based on actionType
+            tag = '<div class="spinner-border text-light"></div>';
+            $("#confirmAction").html(tag);
+            $.ajax({
+                url: '/admin/update-doctor-verification',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if (response.success) {
+                        location.reload();
+                    }
+                    $('#DoctorConfirmModal').modal('hide');
+                },
+                error: function (xhr, status, error) {
+                    alert("An error occurred: " + error);
+                    $('#DoctorConfirmModal').modal('hide');
+                }
+            });
+            event.preventDefault()
+        });
+    });
+</script>
+<script>
+    // Assuming `doctor_profile` is available globally in the template as a JavaScript object
+    // and contains the holiday_date (in ISO format 'YYYY-MM-DD') if it exists.
+    window.onload = function() {
+        const holidayDate = "{{ doctor.doctor_profile.holidays.holiday_date if doctor.doctor_profile.holidays else '' }}";
+        if (holidayDate) {
+            document.getElementById('holidays').value = holidayDate;
+        }
+    };
+</script>
+<script>
+    // Function to remove the message and update the URL after 10 seconds
+    setTimeout(function() {
+        // Hide the messages
+        var successMessage = document.getElementById('success-message');
+        var errorMessage = document.getElementById('error-message');
+
+        if (successMessage) {
+            successMessage.style.display = 'none';
+        }
+
+        if (errorMessage) {
+            errorMessage.style.display = 'none';
+        }
+
+        // Remove query parameters from the URL
+        var newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+        window.history.replaceState({}, document.title, newUrl);
+    }, 4000); 
+</script>
+<script>
+    $(document).ready(function () {
+        $(".experience-point").click(function () {
+            $(".experience-point").removeClass("active"); // Reset all points
+            $(this).addClass("active"); // Highlight selected point
+
+            let value = $(this).data("value");
+            $("#experience").val(value);
+        });
+    });
+</script>
+{% endblock %}
+
+
